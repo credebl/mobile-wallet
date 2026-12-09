@@ -80,7 +80,7 @@ const HeaderButton: React.FC<HeaderButtonProps> = ({
           <>
             {text && <Text style={[style.title]}>{text}</Text>}
             <Icon name={icon} size={defaultIconSize} color={ColorPallet.brand.headerIcon} />
-            {badgeShow && notificationCount > 0 && (
+            {badgeShow && (notificationCount ?? 0) > 0 && (
               <View style={style.badge}>
                 <Text style={style.badgeText}>{notificationCount}</Text>
               </View>

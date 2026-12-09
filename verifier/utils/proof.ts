@@ -1,12 +1,16 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 import {
   AnonCredsProof,
+  AnonCredsProofFormat,
   AnonCredsProofRequest,
+  LegacyIndyProofFormat,
   ProofExchangeRecord,
   ProofState,
   getProofFormatData,
   updateProofRecord,
 } from '@adeya/ssi'
+// eslint-disable-next-line import/no-extraneous-dependencies
+import { GetProofFormatDataReturn } from '@credo-ts/core'
 
 import { AdeyaAgent } from '../../app/utils/agent'
 import { ProofMetadata } from '../types/metadata'
@@ -137,7 +141,9 @@ export const groupSharedProofDataByCredential = (data: ParsedAnonCredsProof): Gr
  * Retrieve proof details from AFJ record
  * */
 export const getProofData = async (agent: AdeyaAgent, recordId: string) => {
-  const data = await getProofFormatData(agent, recordId)
+  const data = (await getProofFormatData(agent, recordId)) as GetProofFormatDataReturn<
+    [LegacyIndyProofFormat, AnonCredsProofFormat]
+  >
   if (data.request?.anoncreds && data.presentation?.anoncreds) {
     return parseAnonCredsProof(data.request.anoncreds, data.presentation.anoncreds)
   } else if (data.request?.indy && data.presentation?.indy) {
@@ -147,7 +153,9 @@ export const getProofData = async (agent: AdeyaAgent, recordId: string) => {
 }
 
 export const getProofDataForHistory = async (agent: AdeyaAgent, recordId: string) => {
-  const data = await getProofFormatData(agent, recordId)
+  const data = (await getProofFormatData(agent, recordId)) as GetProofFormatDataReturn<
+    [LegacyIndyProofFormat, AnonCredsProofFormat]
+  >
   return data
 }
 

@@ -14,7 +14,7 @@ import { ProofRequestsStackParams, Screens } from '../types/navigators'
 import { ProofCredentialItems } from '../types/proof-items'
 import { testIdWithKey } from '../utils/testable'
 
-type ProofChangeProps = StackScreenProps<ProofRequestsStackParams, Screens.ProofChangeCredential>
+type ProofChangeProps = StackScreenProps<ProofRequestsStackParams, Screens.ProofChangeCredentialW3C>
 
 const ProofChangeCredentialW3C: React.FC<ProofChangeProps> = ({ route, navigation }) => {
   if (!route?.params) {

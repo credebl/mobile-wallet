@@ -11,6 +11,7 @@ import { testIdWithKey } from '../../utils/testable'
 interface Props {
   active: boolean
   onPress?: () => void
+  children?: React.ReactNode
 }
 
 function createStyles({ ColorPallet }: ITheme) {

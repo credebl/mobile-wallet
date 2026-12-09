@@ -24,7 +24,7 @@ interface BifoldErrorProps {
   notificationType: InfoBoxType
   title: string
   description?: string
-  bodyContent?: Element
+  bodyContent?: React.ReactNode
   message?: string
   onCallToActionPressed?: GenericFn
   onCallToActionProceed?: GenericFn

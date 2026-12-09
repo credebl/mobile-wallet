@@ -104,8 +104,8 @@ const RecordField: React.FC<RecordFieldProps> = ({
     },
   })
 
-  if (isJsonString(field?.value)) {
-    return
+  if (isJsonString((field as Attribute).value as string)) {
+    return null
   }
 
   return (

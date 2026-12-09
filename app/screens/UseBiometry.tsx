@@ -1,4 +1,3 @@
-import { StackScreenProps } from '@react-navigation/stack'
 import React, { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -22,7 +21,6 @@ import { useAuth } from '../contexts/auth'
 import { DispatchAction } from '../contexts/reducers/store'
 import { useStore } from '../contexts/store'
 import { useTheme } from '../contexts/theme'
-import { AuthenticateStackParams, Screens } from '../types/navigators'
 import { statusBarStyleForColor, StatusBarStyles } from '../utils/luminance'
 import { testIdWithKey } from '../utils/testable'
 
@@ -33,9 +31,7 @@ enum UseBiometryUsage {
   ToggleOnOff,
 }
 
-type UseBiometryProps = StackScreenProps<AuthenticateStackParams, Screens.UseBiometry>
-
-const UseBiometry: React.FC<UseBiometryProps> = () => {
+const UseBiometry: React.FC = () => {
   const [store, dispatch] = useStore()
   const { t } = useTranslation()
   const { isBiometricsActive, commitPIN, disableBiometrics } = useAuth()

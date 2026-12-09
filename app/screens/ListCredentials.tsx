@@ -2,7 +2,6 @@ import {
   AnonCredsCredentialMetadataKey,
   CredentialExchangeRecord,
   CredentialState,
-  GenericCredentialExchangeRecord,
   getAllW3cCredentialRecords,
   openId4VcCredentialMetadataKey,
   useConnections,
@@ -39,10 +38,10 @@ const ListCredentials: React.FC<Props> = ({ isHorizontal = false }) => {
   const {
     openIdState: { w3cCredentialRecords },
   } = useOpenIDCredentials()
-  const credentials: GenericCredentialExchangeRecord[] = [
+  const credentials: (CredentialExchangeRecord | EnhancedW3CRecord)[] = [
     ...useCredentialByState(CredentialState.CredentialReceived),
     ...useCredentialByState(CredentialState.Done),
-    ...w3cCredentialRecords,
+    ...(w3cCredentialRecords as EnhancedW3CRecord[]),
   ]
   const [credentialList, setCredentialList] = useState<(CredentialExchangeRecord | EnhancedW3CRecord)[] | undefined>([])
   const { records: connectionRecords } = useConnections()
@@ -62,13 +61,14 @@ const ListCredentials: React.FC<Props> = ({ isHorizontal = false }) => {
           !Object.keys(credential.metadata.data).includes(openId4VcCredentialMetadataKey) &&
           !Object.keys(credential.metadata.data).includes(AnonCredsCredentialMetadataKey)
         ) {
-          const credentialRecordId = credential?.credentials[0].credentialRecordId
+          const credentialRecordId = (credential as CredentialExchangeRecord)?.credentials[0].credentialRecordId
           try {
             const record = w3cCredentialRecords.find(record => record.id === credentialRecordId)
-            if (!credential?.connectionId) {
+            const connectionId = (credential as CredentialExchangeRecord)?.connectionId
+            if (!connectionId) {
               throw new Error('Connection Id notfound')
             }
-            const connection = connectionRecords.find(connection => connection.id === credential?.connectionId)
+            const connection = connectionRecords.find(connection => connection.id === connectionId)
             const enhancedRecord = record as EnhancedW3CRecord
             enhancedRecord.connectionLabel = connection?.theirLabel
             return enhancedRecord

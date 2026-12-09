@@ -1,5 +1,6 @@
 import { importWalletWithAgent, ConsoleLogger, LogLevel, InitConfig } from '@adeya/ssi'
-import { StackScreenProps } from '@react-navigation/stack'
+import { useNavigation } from '@react-navigation/core'
+import { StackNavigationProp } from '@react-navigation/stack'
 import React, { useEffect, useState } from 'react'
 import {
   View,
@@ -25,12 +26,11 @@ import { ToastType } from '../components/toast/BaseToast'
 import { useAuth } from '../contexts/auth'
 import { useStore } from '../contexts/store'
 import { useTheme } from '../contexts/theme'
-import { AuthenticateStackParams, Screens } from '../types/navigators'
-import { adeyaAgentModules, useAppAgent } from '../utils/agent'
+import { Screens, SettingStackParams } from '../types/navigators'
+import { AdeyaAgent, adeyaAgentModules, useAppAgent } from '../utils/agent'
 
-type ImportWalletVerifyProps = StackScreenProps<AuthenticateStackParams, Screens.ImportWalletVerify>
-
-const ImportWalletVerify: React.FC<ImportWalletVerifyProps> = ({ navigation }) => {
+const ImportWalletVerify: React.FC = () => {
+  const navigation = useNavigation<StackNavigationProp<SettingStackParams>>()
   const { ColorPallet } = useTheme()
   const [store] = useStore()
   const [PassPhrase, setPassPhrase] = useState('')
@@ -145,7 +145,7 @@ const ImportWalletVerify: React.FC<ImportWalletVerifyProps> = ({ navigation }) =
 
       await RNFS.unlink(restoreDirectoryPath + '/CREDEBL_WALLET_RESTORE')
 
-      setAgent(agent!)
+      setAgent(agent as unknown as AdeyaAgent)
       setVerify(true)
       Toast.show({
         type: ToastType.Success,

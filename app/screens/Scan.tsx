@@ -70,7 +70,7 @@ const Scan: React.FC<ScanProps> = ({ navigation, route }) => {
   )
 
   const logHistoryRecord = async (connectionRecord: ConnectionRecord | undefined) => {
-    const contactLabel: string | void = await getConnectionName(connectionRecord)
+    const contactLabel: string | undefined = (await getConnectionName(connectionRecord)) as string | undefined
 
     try {
       if (!(agent && store.preferences.useHistoryCapability)) {

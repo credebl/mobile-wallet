@@ -1,18 +1,19 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { GoogleSignin, GoogleSigninButton, statusCodes, User } from '@react-native-google-signin/google-signin'
 import { useNavigation } from '@react-navigation/core'
+import { StackNavigationProp } from '@react-navigation/stack'
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { View, StyleSheet, Alert } from 'react-native'
 
 import { useAuth } from '../contexts/auth'
 import { useTheme } from '../contexts/theme'
-import { Screens } from '../types/navigators'
+import { Screens, SettingStackParams } from '../types/navigators'
 
 const GoogleDriveSignIn: React.FC = () => {
   const [, setUserInfo] = useState<User | null>(null)
   const { ColorPallet } = useTheme()
-  const navigation = useNavigation()
+  const navigation = useNavigation<StackNavigationProp<SettingStackParams>>()
   const { t } = useTranslation()
   const { googleSignIn } = useAuth()
   const styles = StyleSheet.create({

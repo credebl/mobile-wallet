@@ -25,10 +25,9 @@ export function getTextColorBasedOnBg(bgColor: string) {
 }
 
 const OpenIdCredentialCard: React.FC<OpenIdCredentialCardProps> = ({ credentialRecord, textColor, onPress }) => {
+  const w3cRecord = credentialRecord as W3cCredentialRecord
   const credential = JsonTransformer.toJSON(
-    (credentialRecord as W3cCredentialRecord).credential.claimFormat === ClaimFormat.JwtVc
-      ? credentialRecord?.credential?.credential
-      : credentialRecord?.credential,
+    w3cRecord.credential.claimFormat === ClaimFormat.JwtVc ? w3cRecord.credential.credential : w3cRecord.credential,
   ) as W3cCredentialJson
   const openId4VcMetadata = getOpenId4VcCredentialMetadata(credentialRecord as W3cCredentialRecord)
   const issuerShow = getW3cIssuerDisplay(credential, openId4VcMetadata)

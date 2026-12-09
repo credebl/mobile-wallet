@@ -27,7 +27,7 @@ export interface OnboardingStyleSheet {
 }
 
 interface OnboardingProps {
-  pages: Array<Element>
+  pages: Array<React.ReactElement>
   nextButtonText: string
   previousButtonText: string
   style: OnboardingStyleSheet
@@ -83,7 +83,7 @@ const Onboarding: React.FC<OnboardingProps> = ({
   }
 
   const renderItem = useCallback(
-    ({ item, index }: { item: Element; index: number }) => (
+    ({ item, index }: { item: React.ReactElement; index: number }) => (
       <View key={index} style={[{ width }, style.carouselContainer]}>
         {item}
       </View>

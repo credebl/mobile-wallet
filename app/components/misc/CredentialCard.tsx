@@ -70,7 +70,10 @@ const CredentialCard: React.FC<CredentialCardProps> = ({
       )
     }
 
-    if (credential instanceof W3cCredentialRecord || credential?.credentialAttributes?.length === 0) {
+    if (
+      credential instanceof W3cCredentialRecord ||
+      (credential instanceof CredentialExchangeRecord && credential.credentialAttributes?.length === 0)
+    ) {
       return (
         <>
           {Object.keys(credential.metadata.data).includes(openId4VcCredentialMetadataKey) ? (
@@ -95,6 +98,7 @@ const CredentialCard: React.FC<CredentialCardProps> = ({
         return <CredentialCard11 credential={credential} style={style} onPress={onPress} />
       }
     }
+    return null
   }
   return getCredOverlayType(OCABundleResolver.getBrandingOverlayType())
 }

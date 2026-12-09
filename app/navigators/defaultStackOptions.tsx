@@ -1,10 +1,11 @@
+import { StackNavigationOptions } from '@react-navigation/stack'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
 import HeaderTitle from '../components/texts/HeaderTitle'
 import { ITheme } from '../theme'
 
-export function createDefaultStackOptions({ ColorPallet }: ITheme) {
+export function createDefaultStackOptions({ ColorPallet }: ITheme): StackNavigationOptions {
   const { t } = useTranslation()
   return {
     headerTintColor: ColorPallet.brand.headerIcon,
@@ -12,7 +13,7 @@ export function createDefaultStackOptions({ ColorPallet }: ITheme) {
     headerBackTitleVisible: false,
     headerTitleContainerStyle: {
       flexShrink: 1,
-      maxWidth: '68%',
+      maxWidth: '68%' as const,
       width: '100%',
     },
     headerStyle: {

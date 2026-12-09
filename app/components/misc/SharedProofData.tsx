@@ -82,13 +82,7 @@ const SharedDataCard: React.FC<{ sharedData: GroupedSharedProofDataItem }> = ({ 
   const [overlay, setOverlay] = useState<CredentialOverlay<BrandingOverlay> | undefined>(undefined)
 
   const attributeTypes = overlay?.bundle?.captureBase.attributes
-  const attributeFormats: Record<string, string | undefined> = overlay?.bundle?.bundle.attributes
-    .map((attr: any) => {
-      return { name: attr.name, format: attr.format }
-    })
-    .reduce((prev: { [key: string]: string }, curr: { name: string; format?: string }) => {
-      return { ...prev, [curr.name]: curr.format }
-    }, {})
+  const attributeFormats: Record<string, string | undefined> = overlay?.bundle?.formatOverlay?.attributeFormats ?? {}
 
   useEffect(() => {
     const attributes = buildFieldsFromSharedAnonCredsProof(sharedData.data)
@@ -118,8 +112,11 @@ const SharedDataCard: React.FC<{ sharedData: GroupedSharedProofDataItem }> = ({ 
     return (
       <View key={item.name} style={[styles.attributeContainer]}>
         <Text style={styles.attributeName}>{item.label || item.name}</Text>
-        {!item?.pType && <AttributeValue style={styles.attributeValue} field={item as Attribute} shown={true} />}
-        {item?.pType && <Text style={styles.attributeValue}>{`${item?.pType} ${item?.pValue}`}</Text>}
+        {item instanceof Predicate ? (
+          <Text style={styles.attributeValue}>{`${item.pType} ${item.pValue}`}</Text>
+        ) : (
+          <AttributeValue style={styles.attributeValue} field={item as Attribute} shown={true} />
+        )}
       </View>
     )
   }
@@ -127,7 +124,9 @@ const SharedDataCard: React.FC<{ sharedData: GroupedSharedProofDataItem }> = ({ 
   const CardBody: React.FC<{ overlay: CredentialOverlay<BrandingOverlay> }> = ({ overlay }) => {
     return (
       <View style={styles.cardAttributes}>
-        {overlay.presentationFields?.map(item => <CardField item={item} key={item.name || item.toString()} />)}
+        {overlay.presentationFields?.map(item => (
+          <CardField item={item} key={item.name || item.toString()} />
+        ))}
       </View>
     )
   }

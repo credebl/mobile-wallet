@@ -23,6 +23,7 @@ interface NotificationModalProps {
   homeVisible?: boolean
   testID?: string
   visible?: boolean
+  children?: React.ReactNode
 }
 
 const NotificationModal: React.FC<NotificationModalProps> = ({

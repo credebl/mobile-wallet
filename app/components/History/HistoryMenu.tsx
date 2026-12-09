@@ -3,7 +3,7 @@ import { StackNavigationProp } from '@react-navigation/stack'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { RootStackParams, Screens } from '../../types/navigators'
+import { HomeStackParams, Screens } from '../../types/navigators'
 import { testIdWithKey } from '../../utils/testable'
 import HeaderButton, { ButtonLocation } from '../buttons/HeaderButton'
 
@@ -11,7 +11,7 @@ const HistoryMenu: React.FC<{ type?: boolean; notificationCount?: number }> = ({
   type = false,
   notificationCount = 0,
 }) => {
-  const navigation = useNavigation<StackNavigationProp<RootStackParams>>()
+  const navigation = useNavigation<StackNavigationProp<HomeStackParams>>()
   const { t } = useTranslation()
 
   return (

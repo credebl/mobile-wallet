@@ -1,6 +1,7 @@
 import { exportWallet as exportAdeyaWallet } from '@adeya/ssi'
 import { GoogleSignin } from '@react-native-google-signin/google-signin'
-import { useNavigation, useRoute } from '@react-navigation/core'
+import { RouteProp, useNavigation, useRoute } from '@react-navigation/core'
+import { StackNavigationProp } from '@react-navigation/stack'
 import { GDrive, ListQueryBuilder, MimeTypes } from '@robinbobin/react-native-google-drive-api-wrapper'
 import shuffle from 'lodash.shuffle'
 import moment from 'moment'
@@ -25,13 +26,13 @@ import ButtonLoading from '../components/animated/ButtonLoading'
 import Button, { ButtonType } from '../components/buttons/Button'
 import { ToastType } from '../components/toast/BaseToast'
 import { useTheme } from '../contexts/theme'
-import { Screens } from '../types/navigators'
+import { Screens, SettingStackParams } from '../types/navigators'
 import { useAppAgent } from '../utils/agent'
 
 function ExportWalletConfirmation() {
   const { agent } = useAppAgent()
-  const navigation = useNavigation()
-  const parms = useRoute()
+  const navigation = useNavigation<StackNavigationProp<SettingStackParams>>()
+  const parms = useRoute<RouteProp<SettingStackParams, Screens.ExportWalletConfirmation>>()
   const { t } = useTranslation()
   const [phraseData, setPhraseData] = useState<string[]>([])
   const [arraySetPhraseData, setArraySetPhraseData] = useState<string[]>([])
@@ -204,12 +205,12 @@ function ExportWalletConfirmation() {
             .setIsBase64(true)
             .setRequestBody({
               name: zipFileName,
-              parents: [result.id],
+              parents: [(result as { id: string }).id],
             })
             .execute()
 
-          const folderData = await gdrive.files.getMetadata(result.id)
-          const fileData = await gdrive.files.getMetadata(response.id)
+          const folderData = await gdrive.files.getMetadata((result as { id: string }).id)
+          const fileData = await gdrive.files.getMetadata((response as { id: string }).id)
           Toast.show({
             type: ToastType.Success,
             text1: t('GoogleDrive.BackupSuccess'),

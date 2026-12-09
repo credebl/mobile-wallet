@@ -191,15 +191,16 @@ const ProofRequestAttributesCard: React.FC<ProofRequestAttributesCardParams> = (
           return (
             <View style={style.fieldContainer}>
               <Text style={style.attributeTitle}>{`\u2022`}</Text>
-              {!item?.pType && <AttributeItem style={style.attributeTitle} item={item as Attribute} />}
-              {item?.pType && (
+              {item instanceof Predicate ? (
                 <PredicateItem
-                  item={item as Predicate}
+                  item={item}
                   style={style.attributeTitle}
                   onChangeValue={(name, value) => {
                     onChangeValue(data.schema, item.label || name, name, value)
                   }}
                 />
+              ) : (
+                <AttributeItem style={style.attributeTitle} item={item as Attribute} />
               )}
             </View>
           )

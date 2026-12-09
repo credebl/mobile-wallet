@@ -21,7 +21,7 @@ export interface CredentialDetail {
 }
 
 const useOrganizationDetailData = (orgSlug: string) => {
-  const [organizationDetailData, setOrganizationDetailData] = useState([])
+  const [organizationDetailData, setOrganizationDetailData] = useState<any[]>([])
   const [credentialDetailData, setCredentialDetailData] = useState<CredentialDetail[]>([])
 
   useEffect(() => {

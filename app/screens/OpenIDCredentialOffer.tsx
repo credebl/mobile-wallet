@@ -167,10 +167,9 @@ const OpenIdCredentialOffer: React.FC<OpenIdCredentialOfferProps> = ({ navigatio
     }
   }
   const openIdHeader = () => {
+    const w3cRecord = credentialRecord as W3cCredentialRecord
     const credential = JsonTransformer.toJSON(
-      (credentialRecord as W3cCredentialRecord).credential.claimFormat === ClaimFormat.JwtVc
-        ? credentialRecord?.credential.credential
-        : credentialRecord?.credential,
+      w3cRecord.credential.claimFormat === ClaimFormat.JwtVc ? w3cRecord.credential.credential : w3cRecord.credential,
     ) as W3cCredentialJson
     const openId4Vc = getOpenId4VcCredentialMetadata(credentialRecord as W3cCredentialRecord)
     const showCredential = getW3cCredentialDisplay(credential, openId4Vc)

@@ -21,7 +21,7 @@ export async function addGenericRecord(
       return
     }
     const tags = { type }
-    const storedContent = customRecord.content as Record<string, unknown>
+    const storedContent = customRecord.content as unknown as Record<string, unknown>
     await agent.genericRecords.save({ content: storedContent, tags })
   } catch (e: unknown) {
     throw new Error(`${e}`)
@@ -44,7 +44,7 @@ export async function getGenericRecordsByQuery(
         case RecordType.HistoryRecord:
           return { content: element.content as unknown as HistoryRecord, tags }
         default:
-          return { content: {}, tags }
+          return { content: {} as HistoryRecord, tags }
       }
     })
     return retrievedRecords

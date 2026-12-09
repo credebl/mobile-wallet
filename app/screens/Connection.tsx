@@ -158,7 +158,7 @@ const Connection: React.FC<ConnectionProps> = ({ navigation, route }) => {
       oobRecord &&
       (!goalCode || (!goalCode.startsWith('aries.vc.verify') && !goalCode.startsWith('aries.vc.issue')))
     ) {
-      navigation.navigate(Stacks.ContactStack, {
+      navigation.getParent()?.navigate(Stacks.ContactStack, {
         screen: Screens.ContactDetails,
         params: { connectionId: connectionId },
       })

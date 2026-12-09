@@ -252,7 +252,7 @@ const ProofRequestW3C: React.FC<ProofRequestProps> = ({ navigation, route }) => 
       const proofCreds = { ...retrievedCredentials?.attributes }
 
       Object.keys(proofCreds).forEach(key => {
-        proofCreds[key] = [proofCreds[key][0].credentialRecord]
+        proofCreds[key] = [proofCreds[key][0].credentialRecord as unknown as SubmissionEntryCredential]
       })
 
       const proofFormats = {
@@ -435,7 +435,7 @@ const ProofRequestW3C: React.FC<ProofRequestProps> = ({ navigation, route }) => 
                         ? CREDENTIAL
                         : item.credName.substring(item.credName.lastIndexOf('/') + 1)
                     }
-                    existsInWallet={item?.inputDescriptorIds}
+                    existsInWallet={!!item?.inputDescriptorIds}
                     satisfiedPredicates={item.credId !== undefined}
                     hasAltCredentials={item.altCredentials && item.altCredentials.length > 1}
                     handleAltCredChange={

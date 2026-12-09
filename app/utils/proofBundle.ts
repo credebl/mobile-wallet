@@ -38,14 +38,14 @@ export const applyDevRestrictions = (templates: ProofRequestTemplate[]): ProofRe
             requestedAttributes: data.requestedAttributes?.map(attr => {
               return {
                 ...attr,
-                restrictions: [...(attr.restrictions ?? []), ...(attr.devRestrictions ?? [])],
+                restrictions: [...(attr.restrictions ?? []), ...((attr as any).devRestrictions ?? [])],
                 devRestrictions: [],
               }
             }),
             requestedPredicates: data.requestedPredicates?.map(pred => {
               return {
                 ...pred,
-                restrictions: [...(pred.restrictions ?? []), ...(pred.devRestrictions ?? [])],
+                restrictions: [...(pred.restrictions ?? []), ...((pred as any).devRestrictions ?? [])],
                 devRestrictions: [],
               }
             }),

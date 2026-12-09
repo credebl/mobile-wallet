@@ -531,7 +531,7 @@ const addW3CMissingDisplayAttributes = (attrReq: DifPresentationExchangeDefiniti
   }
   const { constraints } = attrReq
 
-  const paths = constraints?.fields[0].path ?? []
+  const paths = constraints?.fields?.[0]?.path ?? []
 
   // Added a 0th path for now
   for (const attributeName of paths) {
@@ -572,7 +572,7 @@ export const processW3CProofAttributes = (
 
     const inputDescriptor = requestedProofAttributes.input_descriptors.find(i => i.id === currentInputDescriptorId)
 
-    if (credentialList.length <= 0) {
+    if (credentialList.length <= 0 && inputDescriptor) {
       const missingAttributes = addW3CMissingDisplayAttributes(inputDescriptor)
       if (!processedAttributes[missingAttributes.credName]) {
         processedAttributes[missingAttributes.credName] = missingAttributes
@@ -585,14 +585,14 @@ export const processW3CProofAttributes = (
     for (const credential of credentialList) {
       const w3cCredentialRecord = credential.credentialRecord as W3cCredentialRecord
       const credName = w3cCredentialRecord.credential.type[1]
-      const paths = inputDescriptor.constraints?.fields[0].path ?? []
+      const paths = inputDescriptor?.constraints?.fields?.[0]?.path ?? []
 
       const attributeNames = paths.map(path => extractKeyFromPath(path))
       for (const attributeName of attributeNames) {
         if (!processedAttributes[w3cCredentialRecord.id]) {
           // init processedAttributes object
           processedAttributes[w3cCredentialRecord.id] = {
-            credExchangeRecord: w3cCredentialRecord,
+            credExchangeRecord: w3cCredentialRecord as unknown as CredentialExchangeRecord,
             altCredentials,
             credId: w3cCredentialRecord.id,
             schemaId: undefined,
@@ -613,7 +613,7 @@ export const processW3CProofAttributes = (
 
         let attributeValue = ''
         if (w3cCredentialRecord) {
-          attributeValue = w3cCredentialRecord.credential.credentialSubject.claims[attributeName]
+          attributeValue = (w3cCredentialRecord.credential.credentialSubject as any).claims[attributeName]
         }
         processedAttributes[w3cCredentialRecord.id].attributes?.push(
           new Attribute({
@@ -699,7 +699,7 @@ export const processProofAttributes = (
 
         let attributeValue = ''
         if (credential) {
-          attributeValue = credential.credentialInfo.attributes[attributeName]
+          attributeValue = String(credential.credentialInfo.attributes[attributeName] ?? '')
         }
         processedAttributes[credential.credentialId].attributes?.push(
           new Attribute({
@@ -859,7 +859,7 @@ export const retrieveCredentialsForProof = async (
     const hasPresentationExchange = format.request?.presentationExchange !== undefined
     const hasAnonCreds = format.request?.anoncreds !== undefined
     const hasIndy = format.request?.indy !== undefined
-    const credentials = await getCredentialsForProofRequest(agent, {
+    const credentials = (await getCredentialsForProofRequest(agent, {
       proofRecordId: proof.id,
       proofFormats: {
         // AFJ will try to use the format, even if the value is undefined (but the key is present)
@@ -889,7 +889,11 @@ export const retrieveCredentialsForProof = async (
           : {}),
         ...(hasPresentationExchange ? { presentationExchange: {} } : {}),
       },
-    })
+    })) as
+      | GetCredentialsForRequestReturn<
+          [LegacyIndyProofFormatService, AnonCredsProofFormatService, DifPresentationExchangeProofFormatService]
+        >
+      | undefined
     if (!credentials) {
       throw new Error(t('ProofRequest.RequestedCredentialsCouldNotBeFound'))
     }
@@ -913,7 +917,7 @@ export const retrieveCredentialsForProof = async (
       const proofFormat = credentials.proofFormats.presentationExchange
 
       const groupedProof = Object.values(attributes)
-      return { groupedProof: groupedProof, retrievedCredentials: proofFormat, fullCredentials }
+      return { groupedProof: groupedProof, retrievedCredentials: proofFormat as any, fullCredentials }
     }
 
     const proofFormat = credentials.proofFormats.anoncreds ?? credentials.proofFormats.indy
@@ -922,7 +926,7 @@ export const retrieveCredentialsForProof = async (
     const predicates = processProofPredicates(format.request, credentials, fullCredentials)
 
     const groupedProof = Object.values(mergeAttributesAndPredicates(attributes, predicates))
-    return { groupedProof: groupedProof, retrievedCredentials: proofFormat, fullCredentials }
+    return { groupedProof: groupedProof, retrievedCredentials: proofFormat as any, fullCredentials }
   } catch (err: unknown) {
     const error = new BifoldError(t('Error.Title1043'), t('Error.Message1043'), (err as Error)?.message ?? err, 1043)
     DeviceEventEmitter.emit(EventTypes.ERROR_ADDED, error)
