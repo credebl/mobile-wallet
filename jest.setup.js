@@ -474,7 +474,7 @@ jest.mock('@hyperledger/indy-vdr-react-native', () => jest.requireActual('@hyper
 
 // Ensure a global crypto.getRandomValues implementation exists for packages
 // like uuid in the node/jest environment.
-if (globalThis.crypto === undefined || !globalThis.crypto?.getRandomValues) {
+if (!globalThis.crypto?.getRandomValues) {
   const { webcrypto } = jest.requireActual('crypto')
   globalThis.crypto = webcrypto
 }
