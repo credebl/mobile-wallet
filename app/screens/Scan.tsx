@@ -70,7 +70,7 @@ const Scan: React.FC<ScanProps> = ({ navigation, route }) => {
   )
 
   const logHistoryRecord = async (connectionRecord: ConnectionRecord | undefined) => {
-    const contactLabel: string | undefined = (await getConnectionName(connectionRecord)) as string | undefined
+    const contactLabel: string | undefined = getConnectionName(connectionRecord) as string | undefined
 
     try {
       if (!(agent && store.preferences.useHistoryCapability)) {
@@ -148,7 +148,7 @@ const Scan: React.FC<ScanProps> = ({ navigation, route }) => {
 
       const { connectionRecord, outOfBandRecord } = await connectFromInvitation(agent, value)
       setLoading(false)
-      logHistoryRecord(connectionRecord)
+      void logHistoryRecord(connectionRecord)
       navigation.getParent()?.navigate(Stacks.ConnectionStack, {
         screen: Screens.Connection,
         params: { connectionId: connectionRecord?.id, outOfBandId: outOfBandRecord.id },
@@ -186,7 +186,7 @@ const Scan: React.FC<ScanProps> = ({ navigation, route }) => {
 
           const { connectionRecord, outOfBandRecord } = await connectFromInvitation(agent, urlData)
           setLoading(false)
-          logHistoryRecord(connectionRecord)
+          void logHistoryRecord(connectionRecord)
           navigation.getParent()?.navigate(Stacks.ConnectionStack, {
             screen: Screens.Connection,
             params: { connectionId: connectionRecord?.id, outOfBandId: outOfBandRecord.id },
@@ -221,7 +221,7 @@ const Scan: React.FC<ScanProps> = ({ navigation, route }) => {
     try {
       const uri = event.data
       await handleInvitation(uri)
-    } catch (e: unknown) {
+    } catch {
       const error = new QrCodeScanError(t('Scan.InvalidQrCode'), event.data)
       setQrCodeScanError(error)
     }
@@ -267,7 +267,7 @@ const Scan: React.FC<ScanProps> = ({ navigation, route }) => {
       setLoading(false)
     }
 
-    asyncEffect()
+    void asyncEffect()
   }, [])
 
   if (loading) {

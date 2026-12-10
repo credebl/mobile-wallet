@@ -274,13 +274,13 @@ export function formatTime(
 
 export function formatIfDate(format: string | undefined, value: string | number | null) {
   const potentialDate = value ? value.toString() : null
-  if (format === 'YYYYMMDD' && potentialDate && potentialDate.length === format.length) {
+  if (format === 'YYYYMMDD' && potentialDate?.length === format.length) {
     const year = potentialDate.substring(0, 4)
     const month = potentialDate.substring(4, 6)
     const day = potentialDate.substring(6, 8)
     // NOTE: JavaScript counts months from 0 to 11: January = 0, December = 11.
     const date = new Date(Number(year), Number(month) - 1, Number(day))
-    if (!isNaN(date.getDate())) {
+    if (!Number.isNaN(date.getDate())) {
       return formatTime(date, { shortMonth: true })
     }
   }
@@ -340,7 +340,7 @@ export function firstValidCredential(
   }
 
   let first = null
-  const firstNonRevoked = fields.filter(field => !field.revoked)[0]
+  const firstNonRevoked = fields.find(field => !field.revoked)
   if (firstNonRevoked) {
     first = firstNonRevoked
   } else if (fields.length && revoked) {
@@ -489,7 +489,7 @@ const addMissingDisplayAttributes = (attrReq: AnonCredsRequestedAttribute) => {
     attributes: [] as Attribute[],
   }
   const { name, names } = attrReq
-  for (const attributeName of [...(names ?? (name && [name]) ?? [])]) {
+  for (const attributeName of names ?? (name && [name]) ?? []) {
     processedAttributes.attributes?.push(
       new Attribute({
         revoked: false,
@@ -683,7 +683,7 @@ export const processProofAttributes = (
       } else {
         continue
       }
-      for (const attributeName of [...(names ?? (name && [name]) ?? [])]) {
+      for (const attributeName of names ?? (name && [name]) ?? []) {
         if (!processedAttributes[credential?.credentialId]) {
           // init processedAttributes object
           processedAttributes[credential.credentialId] = {
@@ -957,7 +957,7 @@ export const pTypeToText = (
   }
   if (attributeTypes && attributeTypes[item.name ?? ''] == CaptureBaseAttributeType.DateTime) {
     itemCopy.pType = pTypeDateMap[item.pType] ?? item.pType
-    itemCopy.pValue = parseInt(`${itemCopy.pValue}`) + (pTypeDateOffset[item.pType] ?? 0)
+    itemCopy.pValue = Number.parseInt(`${itemCopy.pValue}`) + (pTypeDateOffset[item.pType] ?? 0)
   } else {
     itemCopy.pType = pTypeMap[item.pType] ?? item.pType
   }
@@ -1062,7 +1062,7 @@ export const connectFromInvitation = async (agent: AdeyaAgent, uri: string) => {
  * @param goalCode add goalCode to connection invitation
  * @returns a connection record
  */
-export const createConnectionInvitation = async (agent: AdeyaAgent, goalCode?: string) => {
+export const createConnectionInvitation = (agent: AdeyaAgent, goalCode?: string) => {
   return createInvitation(agent, domain, { goalCode })
 }
 

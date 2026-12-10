@@ -30,7 +30,7 @@ const useOrganizationDetailData = (orgSlug: string) => {
         const response = await fetchOrganizationDetail(orgSlug)
         setOrganizationDetailData(response?.data.org_agents)
         setCredentialDetailData(response?.data.credential_definitions || [])
-      } catch (error) {
+      } catch {
         Toast.show({
           type: ToastType.Error,
           text1: 'Error fetching organization data',
@@ -38,7 +38,7 @@ const useOrganizationDetailData = (orgSlug: string) => {
       }
     }
 
-    fetchData()
+    void fetchData()
   }, [orgSlug])
 
   return {

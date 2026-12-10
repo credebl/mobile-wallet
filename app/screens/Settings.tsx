@@ -109,9 +109,9 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
 
   useEffect(() => {
     if (agent) {
-      getPushNotificationCapable()
-      initializePushNotificationsToggle()
-      getDefaultHolderDidDocument(agent).then(didDoc => {
+      void getPushNotificationCapable()
+      void initializePushNotificationsToggle()
+      void getDefaultHolderDidDocument(agent).then(didDoc => {
         setHolderDid(didDoc?.id ?? '')
       })
     }
@@ -214,7 +214,7 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
           title: t('Backup.backup_google_drive'),
           accessibilityLabel: t('Settings.GoogleDriveBackup'),
           testID: testIdWithKey('BackupGoogleDrive'),
-          onPress: async () => {
+          onPress: () => {
             if (isGoogleAccountSignedIn) {
               navigation.navigate(Screens.ExportWallet, { backupType: 'google_drive' })
             } else {

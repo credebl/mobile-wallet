@@ -225,8 +225,10 @@ const ProofRequestW3C: React.FC<ProofRequestProps> = ({ navigation, route }) => 
       const bundle = await OCABundleResolver.resolveAllBundles({
         identifiers: { credentialDefinitionId: item.credDefId, schemaId: item.schemaId },
       })
-      const flaggedAttributes: string[] = (bundle as any).bundle.bundle.flaggedAttributes.map((attr: any) => attr.name)
-      const foundPI = labels.some(label => flaggedAttributes.includes(label))
+      const flaggedAttributes = new Set<string>(
+        (bundle as any).bundle.bundle.flaggedAttributes.map((attr: any) => attr.name),
+      )
+      const foundPI = labels.some(label => flaggedAttributes.has(label))
       setContainsPI(foundPI)
       return foundPI
     })
@@ -501,7 +503,7 @@ const ProofRequestW3C: React.FC<ProofRequestProps> = ({ navigation, route }) => 
           usage={ModalUsage.ProofRequestDecline}
           visible={declineModalVisible}
           onSubmit={(reason: string | undefined) => {
-            handleDeclineTouched(reason)
+            void handleDeclineTouched(reason)
           }}
           onCancel={toggleDeclineModalVisible}
         />

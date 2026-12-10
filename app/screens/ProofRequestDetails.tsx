@@ -300,15 +300,15 @@ const ProofRequestDetails: React.FC<ProofRequestDetailsProps> = ({ route, naviga
       setCustomPredicateValues(prev => ({
         ...prev,
         [schema]: {
-          ...(prev[schema] || {}),
-          [name]: parseInt(value),
+          ...prev[schema],
+          [name]: Number.parseInt(value),
         },
       }))
     },
     [setCustomPredicateValues, setInvalidPredicate],
   )
 
-  const useProofRequest = useCallback(async () => {
+  const useProofRequest = useCallback(() => {
     if (!template) {
       return
     }
@@ -320,9 +320,9 @@ const ProofRequestDetails: React.FC<ProofRequestDetailsProps> = ({ route, naviga
 
     if (connectionId) {
       // Send to specific contact and redirect to the chat with him
-      sendProofRequest(agent, template, connectionId, customPredicateValues).then(result => {
+      void sendProofRequest(agent, template, connectionId, customPredicateValues).then(result => {
         if (result?.proofRecord) {
-          linkProofWithTemplate(agent, result.proofRecord, templateId)
+          void linkProofWithTemplate(agent, result.proofRecord, templateId)
         }
       })
 
@@ -333,7 +333,7 @@ const ProofRequestDetails: React.FC<ProofRequestDetailsProps> = ({ route, naviga
     }
   }, [agent, template, templateId, connectionId, customPredicateValues, invalidPredicate])
 
-  const showTemplateUsageHistory = useCallback(async () => {
+  const showTemplateUsageHistory = useCallback(() => {
     navigation.navigate(Screens.ProofRequestUsageHistory, { templateId })
   }, [navigation, templateId])
 

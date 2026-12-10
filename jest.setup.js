@@ -115,7 +115,6 @@ jest.mock('react-native-zip-archive', () => ({
 
 jest.mock('@hyperledger/aries-oca/build/legacy', () => {
   class RemoteOCABundleResolver {
-    constructor() {}
     async getBrandingOverlayBundle() {
       return undefined
     }
@@ -170,7 +169,7 @@ jest.mock('@credo-ts/react-hooks', () => {
   const emptyRecords = []
 
   const PassThroughProvider =
-    () =>
+    _name =>
     ({ children }) =>
       createElement(React.Fragment, null, children)
 
@@ -178,8 +177,6 @@ jest.mock('@credo-ts/react-hooks', () => {
     createElement(RecordContext.Provider, { value: { agent: undefined, loading: true, setAgent: () => {} } }, children)
 
   const useAgent = () => useContext(RecordContext)
-
-  const useRecords = () => emptyRecords
 
   return {
     __esModule: true,
@@ -348,7 +345,9 @@ jest.mock('react-native-tcp-socket', () => {
       })),
       isIP: jest.fn(() => true),
       Socket: MockSocket,
-      ServerSocket: class {},
+      ServerSocket: class {
+        listen() {}
+      },
       TcpSocketEvents: socketEvents,
       TcpSocketsSerializers: {},
       createTLSSocket: jest.fn(() => new MockSocket()),
@@ -475,7 +474,7 @@ jest.mock('@hyperledger/indy-vdr-react-native', () => jest.requireActual('@hyper
 
 // Ensure a global crypto.getRandomValues implementation exists for packages
 // like uuid in the node/jest environment.
-if (typeof globalThis.crypto === 'undefined' || !globalThis.crypto.getRandomValues) {
+if (globalThis.crypto === undefined || !globalThis.crypto?.getRandomValues) {
   const { webcrypto } = jest.requireActual('crypto')
   globalThis.crypto = webcrypto
 }

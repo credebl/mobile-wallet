@@ -6,14 +6,14 @@ import { useConfiguration } from '../contexts/configuration'
 const calculatePreviousYear = (yearOffset: number) => {
   const pastDate = new Date()
   pastDate.setFullYear(pastDate.getFullYear() + yearOffset)
-  return parseInt(pastDate.toISOString().split('T')[0].replace(/-/g, ''))
+  return Number.parseInt(pastDate.toISOString().split('T')[0].replace(/-/g, ''))
 }
 
 export const applyTemplateMarkers = (templates: any): any => {
   if (!templates) return templates
   const markerActions: { [key: string]: (param: string) => string } = {
-    now: () => Math.floor(new Date().getTime() / 1000).toString(),
-    currentDate: (offset: string) => calculatePreviousYear(parseInt(offset)).toString(),
+    now: () => Math.floor(Date.now() / 1000).toString(),
+    currentDate: (offset: string) => calculatePreviousYear(Number.parseInt(offset)).toString(),
   }
   let templateString = JSON.stringify(templates)
   // regex to find all markers in the template so we can replace them with computed values
@@ -70,7 +70,7 @@ export const useRemoteProofBundleResolver = (indexFileBaseUrl: string | undefine
 }
 
 export class RemoteProofBundleResolver implements ProofBundleResolverType {
-  private remoteServer
+  private readonly remoteServer
   private templateData: ProofRequestTemplate[] | undefined
 
   public constructor(indexFileBaseUrl: string) {
@@ -84,7 +84,7 @@ export class RemoteProofBundleResolver implements ProofBundleResolverType {
       if (acceptDevRestrictions) {
         templateData = applyDevRestrictions(templateData)
       }
-      return Promise.resolve(templateData)
+      return templateData
     }
     return this.remoteServer.get('anoncreds-verification-templates.json').then(response => {
       try {
@@ -94,7 +94,7 @@ export class RemoteProofBundleResolver implements ProofBundleResolverType {
           templateData = applyDevRestrictions(templateData)
         }
         return templateData
-      } catch (error) {
+      } catch {
         return undefined
       }
     })
@@ -117,20 +117,18 @@ export class RemoteProofBundleResolver implements ProofBundleResolverType {
 }
 
 export class DefaultProofBundleResolver implements ProofBundleResolverType {
-  private proofRequestTemplates
+  private readonly proofRequestTemplates
   public constructor() {
     const { proofRequestTemplates } = useConfiguration()
     this.proofRequestTemplates = proofRequestTemplates ?? useProofRequestTemplates
   }
   public async resolve(acceptDevRestrictions: boolean): Promise<ProofRequestTemplate[]> {
-    return Promise.resolve(this.proofRequestTemplates(acceptDevRestrictions))
+    return this.proofRequestTemplates(acceptDevRestrictions)
   }
   public async resolveById(
     templateId: string,
     acceptDevRestrictions: boolean,
   ): Promise<ProofRequestTemplate | undefined> {
-    return Promise.resolve(
-      this.proofRequestTemplates(acceptDevRestrictions).find(template => template.id === templateId),
-    )
+    return this.proofRequestTemplates(acceptDevRestrictions).find(template => template.id === templateId)
   }
 }

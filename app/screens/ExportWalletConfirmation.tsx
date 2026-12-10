@@ -131,7 +131,7 @@ function ExportWalletConfirmation() {
   useEffect(() => {
     const shuffledPhraseData: string[] = shuffle(parms?.params?.phraseData)
     setPhraseData(shuffledPhraseData)
-    setArraySetPhraseData(Array(shuffledPhraseData.length).fill(''))
+    setArraySetPhraseData(new Array(shuffledPhraseData.length).fill(''))
   }, [])
 
   const exportWallet = async (seed: string) => {
@@ -220,7 +220,7 @@ function ExportWalletConfirmation() {
             encryptedFileLocation: `Backup file uploaded successfully to Google Drive\n\nFolder: ${folderData.name}\n\nFile: ${fileData.name}`,
           })
           return
-        } catch (e) {
+        } catch {
           Toast.show({
             type: ToastType.Error,
             text1: t('GoogleDrive.BackupFailed'),
@@ -243,7 +243,7 @@ function ExportWalletConfirmation() {
       })
       setMatchPhrase(true)
       navigation.navigate(Screens.Success, { encryptedFileLocation: destinationZipPath })
-    } catch (e) {
+    } catch {
       Toast.show({
         type: ToastType.Error,
         text1: 'Backup failed',

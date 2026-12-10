@@ -123,7 +123,7 @@ const OpenIdCredentialOffer: React.FC<OpenIdCredentialOfferProps> = ({ navigatio
         setLoading(false)
       }
     }
-    requestCredential(route?.params)
+    void requestCredential(route?.params)
   }, [])
 
   useEffect(() => {
@@ -157,7 +157,7 @@ const OpenIdCredentialOffer: React.FC<OpenIdCredentialOfferProps> = ({ navigatio
       DeviceEventEmitter.emit(EventTypes.ERROR_ADDED, error)
     }
   }
-  const handleDeclineTouched = async () => {
+  const handleDeclineTouched = () => {
     try {
       toggleDeclineModalVisible()
       navigation.getParent()?.navigate(TabStacks.HomeStack, { screen: Screens.Home })

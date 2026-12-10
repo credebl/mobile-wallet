@@ -176,7 +176,7 @@ export const isPresentationFailed = (record: ProofExchangeRecord) => {
 /*
  * Mark Proof record as viewed
  * */
-export const markProofAsViewed = async (agent: AdeyaAgent, record: ProofExchangeRecord) => {
+export const markProofAsViewed = (agent: AdeyaAgent, record: ProofExchangeRecord) => {
   record.metadata.set(ProofMetadata.customMetadata, { ...record.metadata.data.customMetadata, details_seen: true })
   return updateProofRecord(agent, record)
 }
@@ -184,7 +184,7 @@ export const markProofAsViewed = async (agent: AdeyaAgent, record: ProofExchange
 /*
  * Add template reference to Proof Exchange record
  * */
-export const linkProofWithTemplate = async (agent: AdeyaAgent, record: ProofExchangeRecord, templateId: string) => {
+export const linkProofWithTemplate = (agent: AdeyaAgent, record: ProofExchangeRecord, templateId: string) => {
   record.metadata.set(ProofMetadata.customMetadata, {
     ...record.metadata.data.customMetadata,
     proof_request_template_id: templateId,

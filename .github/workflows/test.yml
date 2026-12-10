@@ -22,7 +22,10 @@ jobs:
           cache: yarn
 
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        run: yarn install --frozen-lockfile --ignore-scripts
+
+      - name: Apply post-install patches and shims
+        run: yarn postinstall
 
       - name: Run tests
         run: yarn test --ci --maxWorkers=2

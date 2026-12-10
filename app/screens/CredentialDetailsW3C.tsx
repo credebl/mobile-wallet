@@ -175,7 +175,7 @@ const CredentialDetailsW3C: React.FC<CredentialDetailsProps> = ({ navigation, ro
         }
       }
 
-      updateCredential().then(cred => setW3cCredential(cred))
+      void updateCredential().then(cred => setW3cCredential(cred))
     }
 
     if (!(w3cCredential instanceof W3cCredentialRecord)) {
@@ -351,7 +351,7 @@ const CredentialDetailsW3C: React.FC<CredentialDetailsProps> = ({ navigation, ro
     )
   }
 
-  const generateQRCodeString = async (text: string) => {
+  const generateQRCodeString = (text: string) => {
     return toQRCodeString(text, {
       width: 95,
       margin: 1,

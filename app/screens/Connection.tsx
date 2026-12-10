@@ -140,13 +140,7 @@ const Connection: React.FC<ConnectionProps> = ({ navigation, route }) => {
   }, [state.shouldShowDelayMessage])
 
   useEffect(() => {
-    if (
-      !connectionId &&
-      !oobRecord &&
-      !goalCode &&
-      state.notificationRecord &&
-      state.notificationRecord.state === 'request-received'
-    ) {
+    if (!connectionId && !oobRecord && !goalCode && state.notificationRecord?.state === 'request-received') {
       navigation.navigate(Screens.ProofRequest, { proofId: state.notificationRecord.id })
       dispatch({ isVisible: false })
 

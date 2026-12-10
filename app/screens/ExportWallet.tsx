@@ -126,7 +126,7 @@ const ExportWallet: React.FC = () => {
       }
     }
 
-    createMnemonic()
+    void createMnemonic()
   }, [])
 
   return (

@@ -98,7 +98,7 @@ const PINEnter: React.FC<PINEnterProps> = ({ setAuthenticated, usage = PINEntryU
     })
   }
 
-  const attemptLockout = async (penalty: number) => {
+  const attemptLockout = (penalty: number) => {
     // set the attempt lockout time
     dispatch({
       type: DispatchAction.ATTEMPT_UPDATED,
@@ -177,7 +177,7 @@ const PINEnter: React.FC<PINEnterProps> = ({ setAuthenticated, usage = PINEntryU
     const penalty = getLockoutPenalty(attempts)
     if (penalty && !store.loginAttempt.servedPenalty) {
       // only apply lockout if user has not served their penalty
-      attemptLockout(penalty)
+      void attemptLockout(penalty)
     }
 
     // display warning if we are one away from a lockout

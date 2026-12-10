@@ -11,6 +11,9 @@ import { testIdWithKey } from '../../utils/testable'
 interface Props {
   active: boolean
   onPress?: () => void
+}
+
+interface TorchButtonProps extends Props {
   children?: React.ReactNode
 }
 
@@ -32,7 +35,7 @@ function createStyles({ ColorPallet }: ITheme) {
     },
   })
 }
-const TorchButton: React.FC<Props> = ({ active, onPress, children }) => {
+const TorchButton: React.FC<TorchButtonProps> = ({ active, onPress, children }) => {
   const { t } = useTranslation()
   const theme = useTheme()
   const styles = createStyles(theme)

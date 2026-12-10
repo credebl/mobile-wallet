@@ -143,7 +143,7 @@ const CredentialOffer: React.FC<CredentialOfferProps> = ({ navigation, route }) 
      * Once the credential is updated the presentation fields can be correctly resolved
      */
     setLoading(true)
-    updateCredentialPreview()
+    void updateCredentialPreview()
       .then(() => resolvePresentationFields())
       .then(({ fields }) => {
         setOverlay({ ...overlay, presentationFields: fields })

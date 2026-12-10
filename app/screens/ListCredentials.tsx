@@ -81,7 +81,7 @@ const ListCredentials: React.FC<Props> = ({ isHorizontal = false }) => {
       return updatedCredentials
     }
 
-    updateCredentials().then(updatedCredentials => {
+    void updateCredentials().then(updatedCredentials => {
       setCredentialList(updatedCredentials)
     })
   }, [credentialList])

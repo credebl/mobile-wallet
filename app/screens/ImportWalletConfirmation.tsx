@@ -154,7 +154,7 @@ const ImportWalletVerify: React.FC = () => {
         position: 'bottom',
       })
       navigation.navigate(Screens.UseBiometry)
-    } catch (e: unknown) {
+    } catch {
       Toast.show({
         type: ToastType.Error,
         text1: 'Wallet import failed. Please try again',
@@ -164,10 +164,10 @@ const ImportWalletVerify: React.FC = () => {
       setVerify(false)
     }
   }
-  const verifyPassPhrase = async (seed: string) => {
+  const verifyPassPhrase = (seed: string) => {
     const result = seed.replaceAll(',', ' ')
     if (result) {
-      initAgent(result)
+      void initAgent(result)
     } else {
       Toast.show({
         type: ToastType.Error,
@@ -219,7 +219,7 @@ const ImportWalletVerify: React.FC = () => {
   }
 
   useEffect(() => {
-    handleSelect()
+    void handleSelect()
   }, [])
 
   const handleUserPhrase = (text: string) => {

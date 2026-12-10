@@ -1,3 +1,5 @@
 const React = require('react')
 
-module.exports = () => React.createElement('svg')
+module.exports = function SvgStub() {
+  return React.createElement('svg')
+}
