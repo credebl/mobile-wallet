@@ -274,13 +274,13 @@ export function formatTime(
 
 export function formatIfDate(format: string | undefined, value: string | number | null) {
   const potentialDate = value ? value.toString() : null
-  if (format === 'YYYYMMDD' && potentialDate && potentialDate.length === format.length) {
+  if (format === 'YYYYMMDD' && potentialDate?.length === format.length) {
     const year = potentialDate.substring(0, 4)
     const month = potentialDate.substring(4, 6)
     const day = potentialDate.substring(6, 8)
     // NOTE: JavaScript counts months from 0 to 11: January = 0, December = 11.
     const date = new Date(Number(year), Number(month) - 1, Number(day))
-    if (!isNaN(date.getDate())) {
+    if (!Number.isNaN(date.getDate())) {
       return formatTime(date, { shortMonth: true })
     }
   }
@@ -340,7 +340,7 @@ export function firstValidCredential(
   }
 
   let first = null
-  const firstNonRevoked = fields.filter(field => !field.revoked)[0]
+  const firstNonRevoked = fields.find(field => !field.revoked)
   if (firstNonRevoked) {
     first = firstNonRevoked
   } else if (fields.length && revoked) {
@@ -489,7 +489,7 @@ const addMissingDisplayAttributes = (attrReq: AnonCredsRequestedAttribute) => {
     attributes: [] as Attribute[],
   }
   const { name, names } = attrReq
-  for (const attributeName of [...(names ?? (name && [name]) ?? [])]) {
+  for (const attributeName of names ?? (name && [name]) ?? []) {
     processedAttributes.attributes?.push(
       new Attribute({
         revoked: false,
@@ -531,7 +531,7 @@ const addW3CMissingDisplayAttributes = (attrReq: DifPresentationExchangeDefiniti
   }
   const { constraints } = attrReq
 
-  const paths = constraints?.fields[0].path ?? []
+  const paths = constraints?.fields?.[0]?.path ?? []
 
   // Added a 0th path for now
   for (const attributeName of paths) {
@@ -572,7 +572,7 @@ export const processW3CProofAttributes = (
 
     const inputDescriptor = requestedProofAttributes.input_descriptors.find(i => i.id === currentInputDescriptorId)
 
-    if (credentialList.length <= 0) {
+    if (credentialList.length <= 0 && inputDescriptor) {
       const missingAttributes = addW3CMissingDisplayAttributes(inputDescriptor)
       if (!processedAttributes[missingAttributes.credName]) {
         processedAttributes[missingAttributes.credName] = missingAttributes
@@ -585,14 +585,14 @@ export const processW3CProofAttributes = (
     for (const credential of credentialList) {
       const w3cCredentialRecord = credential.credentialRecord as W3cCredentialRecord
       const credName = w3cCredentialRecord.credential.type[1]
-      const paths = inputDescriptor.constraints?.fields[0].path ?? []
+      const paths = inputDescriptor?.constraints?.fields?.[0]?.path ?? []
 
       const attributeNames = paths.map(path => extractKeyFromPath(path))
       for (const attributeName of attributeNames) {
         if (!processedAttributes[w3cCredentialRecord.id]) {
           // init processedAttributes object
           processedAttributes[w3cCredentialRecord.id] = {
-            credExchangeRecord: w3cCredentialRecord,
+            credExchangeRecord: w3cCredentialRecord as unknown as CredentialExchangeRecord,
             altCredentials,
             credId: w3cCredentialRecord.id,
             schemaId: undefined,
@@ -613,7 +613,7 @@ export const processW3CProofAttributes = (
 
         let attributeValue = ''
         if (w3cCredentialRecord) {
-          attributeValue = w3cCredentialRecord.credential.credentialSubject.claims[attributeName]
+          attributeValue = (w3cCredentialRecord.credential.credentialSubject as any).claims[attributeName]
         }
         processedAttributes[w3cCredentialRecord.id].attributes?.push(
           new Attribute({
@@ -683,7 +683,7 @@ export const processProofAttributes = (
       } else {
         continue
       }
-      for (const attributeName of [...(names ?? (name && [name]) ?? [])]) {
+      for (const attributeName of names ?? (name && [name]) ?? []) {
         if (!processedAttributes[credential?.credentialId]) {
           // init processedAttributes object
           processedAttributes[credential.credentialId] = {
@@ -699,7 +699,7 @@ export const processProofAttributes = (
 
         let attributeValue = ''
         if (credential) {
-          attributeValue = credential.credentialInfo.attributes[attributeName]
+          attributeValue = String(credential.credentialInfo.attributes[attributeName] ?? '')
         }
         processedAttributes[credential.credentialId].attributes?.push(
           new Attribute({
@@ -859,7 +859,7 @@ export const retrieveCredentialsForProof = async (
     const hasPresentationExchange = format.request?.presentationExchange !== undefined
     const hasAnonCreds = format.request?.anoncreds !== undefined
     const hasIndy = format.request?.indy !== undefined
-    const credentials = await getCredentialsForProofRequest(agent, {
+    const credentials = (await getCredentialsForProofRequest(agent, {
       proofRecordId: proof.id,
       proofFormats: {
         // AFJ will try to use the format, even if the value is undefined (but the key is present)
@@ -889,7 +889,11 @@ export const retrieveCredentialsForProof = async (
           : {}),
         ...(hasPresentationExchange ? { presentationExchange: {} } : {}),
       },
-    })
+    })) as
+      | GetCredentialsForRequestReturn<
+          [LegacyIndyProofFormatService, AnonCredsProofFormatService, DifPresentationExchangeProofFormatService]
+        >
+      | undefined
     if (!credentials) {
       throw new Error(t('ProofRequest.RequestedCredentialsCouldNotBeFound'))
     }
@@ -913,7 +917,7 @@ export const retrieveCredentialsForProof = async (
       const proofFormat = credentials.proofFormats.presentationExchange
 
       const groupedProof = Object.values(attributes)
-      return { groupedProof: groupedProof, retrievedCredentials: proofFormat, fullCredentials }
+      return { groupedProof: groupedProof, retrievedCredentials: proofFormat as any, fullCredentials }
     }
 
     const proofFormat = credentials.proofFormats.anoncreds ?? credentials.proofFormats.indy
@@ -922,7 +926,7 @@ export const retrieveCredentialsForProof = async (
     const predicates = processProofPredicates(format.request, credentials, fullCredentials)
 
     const groupedProof = Object.values(mergeAttributesAndPredicates(attributes, predicates))
-    return { groupedProof: groupedProof, retrievedCredentials: proofFormat, fullCredentials }
+    return { groupedProof: groupedProof, retrievedCredentials: proofFormat as any, fullCredentials }
   } catch (err: unknown) {
     const error = new BifoldError(t('Error.Title1043'), t('Error.Message1043'), (err as Error)?.message ?? err, 1043)
     DeviceEventEmitter.emit(EventTypes.ERROR_ADDED, error)
@@ -953,7 +957,7 @@ export const pTypeToText = (
   }
   if (attributeTypes && attributeTypes[item.name ?? ''] == CaptureBaseAttributeType.DateTime) {
     itemCopy.pType = pTypeDateMap[item.pType] ?? item.pType
-    itemCopy.pValue = parseInt(`${itemCopy.pValue}`) + (pTypeDateOffset[item.pType] ?? 0)
+    itemCopy.pValue = Number.parseInt(`${itemCopy.pValue}`) + (pTypeDateOffset[item.pType] ?? 0)
   } else {
     itemCopy.pType = pTypeMap[item.pType] ?? item.pType
   }
@@ -1058,7 +1062,7 @@ export const connectFromInvitation = async (agent: AdeyaAgent, uri: string) => {
  * @param goalCode add goalCode to connection invitation
  * @returns a connection record
  */
-export const createConnectionInvitation = async (agent: AdeyaAgent, goalCode?: string) => {
+export const createConnectionInvitation = (agent: AdeyaAgent, goalCode?: string) => {
   return createInvitation(agent, domain, { goalCode })
 }
 

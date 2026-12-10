@@ -123,8 +123,8 @@ export type ContactStackParams = {
   [Screens.Chat]: { connectionId: string }
   [Screens.ContactDetails]: { connectionId: string }
   [Screens.WhatAreContacts]: undefined
-  [Screens.CredentialDetails]: { credentialId: string }
-  [Screens.CredentialDetailsW3C]: { credential: CredentialExchangeRecord }
+  [Screens.CredentialDetails]: { credential: CredentialExchangeRecord }
+  [Screens.CredentialDetailsW3C]: { credential: W3cCredentialRecord | CredentialExchangeRecord }
   [Screens.CredentialOffer]: { credentialId: string }
   [Screens.ProofDetails]: { recordId: string; isHistory?: boolean }
   [Screens.ProofRequest]: { proofId: string }
@@ -152,8 +152,7 @@ export type ProofRequestsStackParams = {
     onCredChange: (arg: string) => void
   }
   [Screens.ProofChangeCredentialOpenId4VP]: {
-    selectedCred: string
-    altCredentials: string[]
+    selectedCred: Record<string, unknown>[]
     proofId: string
     onCredChange: (arg: string) => void
   }
@@ -162,7 +161,7 @@ export type ProofRequestsStackParams = {
 export type CredentialStackParams = {
   [Screens.Credentials]: undefined
   [Screens.CredentialDetails]: { credential: CredentialExchangeRecord }
-  [Screens.CredentialDetailsW3C]: { credential: W3cCredentialRecord }
+  [Screens.CredentialDetailsW3C]: { credential: W3cCredentialRecord | CredentialExchangeRecord }
   [Screens.RenderCertificate]: { filePath: string }
   [Screens.Scan]: undefined
   [Screens.OpenIDCredentialDetails]: {
@@ -184,9 +183,10 @@ export type HomeStackParams = {
   [Screens.Home]: undefined
   [Screens.Notifications]: undefined
   [Screens.CredentialDetails]: { credential: CredentialExchangeRecord }
-  [Screens.CredentialDetailsW3C]: { credential: W3cCredentialRecord }
+  [Screens.CredentialDetailsW3C]: { credential: W3cCredentialRecord | CredentialExchangeRecord }
   [Screens.HistoryPage]: undefined
   [Screens.Credentials]: undefined
+  [Screens.RenderCertificate]: { filePath: string }
   [Screens.OpenIDCredentialDetails]: {
     credential: SdJwtVcRecord | W3cCredentialRecord
     screenMode: OpenIDCredScreenMode
@@ -207,18 +207,19 @@ export type SettingStackParams = {
   [Screens.Terms]: undefined
   [Screens.Onboarding]: undefined
   [Screens.Developer]: undefined
-  [Screens.ExportWallet]: undefined
-  [Screens.ExportWalletConfirmation]: undefined
-  [Screens.Success]: undefined
+  [Screens.ExportWallet]: { backupType?: string } | undefined
+  [Screens.ExportWalletConfirmation]: { phraseData: string[]; backupType?: string }
+  [Screens.Success]: { encryptedFileLocation: string }
   [Screens.ImportWalletVerify]: undefined
   [Screens.WalletOptions]: undefined
   [Screens.ImportSuccess]: undefined
   [Screens.NameWallet]: undefined
   [Screens.DataRetention]: undefined
+  [Screens.GoogleDriveSignIn]: undefined
 }
 
 export type NotificationStackParams = {
-  [Screens.CredentialDetails]: { credentialId: string }
+  [Screens.CredentialDetails]: { credential: CredentialExchangeRecord }
   [Screens.OpenIDCredentialDetails]: {
     credential: SdJwtVcRecord | W3cCredentialRecord
     screenMode: OpenIDCredScreenMode

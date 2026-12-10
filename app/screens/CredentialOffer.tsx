@@ -116,8 +116,9 @@ const CredentialOffer: React.FC<CredentialOfferProps> = ({ navigation, route }) 
       }
 
       if (offer?.jsonld) {
-        setJsonLdOffer(offer?.jsonld)
-        const jsonLdValues = formatCredentialSubject(offer?.jsonld.credential.credentialSubject)
+        const jsonldOffer = offer.jsonld as JsonLdFormatDataCredentialDetail
+        setJsonLdOffer(jsonldOffer)
+        const jsonLdValues = formatCredentialSubject(jsonldOffer.credential.credentialSubject)
         setTables(jsonLdValues)
       }
 
@@ -142,7 +143,7 @@ const CredentialOffer: React.FC<CredentialOfferProps> = ({ navigation, route }) 
      * Once the credential is updated the presentation fields can be correctly resolved
      */
     setLoading(true)
-    updateCredentialPreview()
+    void updateCredentialPreview()
       .then(() => resolvePresentationFields())
       .then(({ fields }) => {
         setOverlay({ ...overlay, presentationFields: fields })
@@ -193,26 +194,26 @@ const CredentialOffer: React.FC<CredentialOfferProps> = ({ navigation, route }) 
       setAcceptModalVisible(true)
 
       const credentialFormatData = await getFormattedCredentialData(agent, credential.id)
+      const jsonldOffer = credentialFormatData?.offer?.jsonld as JsonLdFormatDataCredentialDetail | undefined
+
+      const credentialSubject = jsonldOffer?.credential?.credentialSubject as any
 
       // Added holder did as id if did is not present and negotiate offer
-      if (
-        !credentialFormatData?.offer?.jsonld?.credential?.credentialSubject?.id &&
-        credentialFormatData?.offer?.jsonld
-      ) {
+      if (!credentialSubject?.id && jsonldOffer) {
         const holderDid = await getDefaultHolderDidDocument(agent)
         await agent.credentials.negotiateOffer({
           credentialFormats: {
             jsonld: {
               credential: {
-                ...credentialFormatData?.offer?.jsonld?.credential,
+                ...jsonldOffer.credential,
                 credentialSubject: {
-                  ...credentialFormatData?.offer?.jsonld?.credential?.credentialSubject,
+                  ...credentialSubject,
                   // Added holder did as id if did is not present
-                  id: holderDid?.id,
+                  id: holderDid?.id ?? '',
                 },
               },
               options: {
-                ...credentialFormatData?.offer?.jsonld?.options,
+                ...jsonldOffer.options,
               },
             },
           },
@@ -220,7 +221,7 @@ const CredentialOffer: React.FC<CredentialOfferProps> = ({ navigation, route }) 
           // we added auto accept credential to always accept the credential further flows
           autoAcceptCredential: AutoAcceptCredential.Always,
         })
-        await logHistoryRecord(CREDENTIAL_W3C, credentialFormatData?.offer?.jsonld?.credential?.type[1])
+        await logHistoryRecord(CREDENTIAL_W3C, jsonldOffer.credential?.type[1])
       } else {
         await acceptCredentialOffer(agent, { credentialRecordId: credential.id })
         await logHistoryRecord()

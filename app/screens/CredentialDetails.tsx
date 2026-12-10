@@ -67,7 +67,7 @@ const CredentialDetails: React.FC<CredentialDetailsProps> = ({ navigation, route
   const shareData = {
     credentialId,
     schemaId,
-    attributes,
+    attributes: attributes ?? [],
   }
 
   const { agent } = useAppAgent()
@@ -102,7 +102,7 @@ const CredentialDetails: React.FC<CredentialDetailsProps> = ({ navigation, route
     secondaryHeaderContainer: {
       height: 1.5 * logoHeight,
       backgroundColor:
-        (overlay.brandingOverlay?.backgroundImage?.src
+        (overlay.brandingOverlay?.backgroundImage
           ? 'rgba(0, 0, 0, 0)'
           : overlay.brandingOverlay?.secondaryBackgroundColor) ?? 'rgba(0, 0, 0, 0.24)',
     },

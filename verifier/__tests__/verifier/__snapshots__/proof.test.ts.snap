@@ -1,7 +1,7 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Helpers Get proof identifiers 1`] = `
-Object {
+{
   "cred_def_id": "7KuDTpQh3GJ7Gp6kErpWvM:3:CL:712167:latest",
   "schema_id": "7KuDTpQh3GJ7Gp6kErpWvM:2:Faber College:1.0.0",
 }
@@ -9,11 +9,11 @@ Object {
 
 exports[`Helpers Group shared proof data by credential 1`] = `
 Map {
-  "7KuDTpQh3GJ7Gp6kErpWvM:3:CL:712167:latest" => Object {
+  "7KuDTpQh3GJ7Gp6kErpWvM:3:CL:712167:latest" => {
     "data": CredentialSharedProofData {
-      "resolvedPredicates": Array [
-        Object {
-          "identifiers": Object {
+      "resolvedPredicates": [
+        {
+          "identifiers": {
             "cred_def_id": "7KuDTpQh3GJ7Gp6kErpWvM:3:CL:712167:latest",
             "schema_id": "7KuDTpQh3GJ7Gp6kErpWvM:2:Faber College:1.0.0",
           },
@@ -22,27 +22,27 @@ Map {
           "predicateValue": 1,
         },
       ],
-      "sharedAttributeGroups": Array [
-        Object {
-          "attributes": Array [
-            Object {
+      "sharedAttributeGroups": [
+        {
+          "attributes": [
+            {
               "name": "first_name",
               "value": "Aries",
             },
-            Object {
+            {
               "name": "second_name",
               "value": "Bifold",
             },
           ],
-          "identifiers": Object {
+          "identifiers": {
             "cred_def_id": "7KuDTpQh3GJ7Gp6kErpWvM:3:CL:712167:latest",
             "schema_id": "7KuDTpQh3GJ7Gp6kErpWvM:2:Faber College:1.0.0",
           },
         },
       ],
-      "sharedAttributes": Array [
-        Object {
-          "identifiers": Object {
+      "sharedAttributes": [
+        {
+          "identifiers": {
             "cred_def_id": "7KuDTpQh3GJ7Gp6kErpWvM:3:CL:712167:latest",
             "schema_id": "7KuDTpQh3GJ7Gp6kErpWvM:2:Faber College:1.0.0",
           },
@@ -51,18 +51,18 @@ Map {
         },
       ],
     },
-    "identifiers": Object {
+    "identifiers": {
       "cred_def_id": "7KuDTpQh3GJ7Gp6kErpWvM:3:CL:712167:latest",
       "schema_id": "7KuDTpQh3GJ7Gp6kErpWvM:2:Faber College:1.0.0",
     },
   },
-  "7KuDTpQh3GJ7Gp6kErpWvM:3:CL:712168:latest" => Object {
+  "7KuDTpQh3GJ7Gp6kErpWvM:3:CL:712168:latest" => {
     "data": CredentialSharedProofData {
-      "resolvedPredicates": Array [],
-      "sharedAttributeGroups": Array [],
-      "sharedAttributes": Array [
-        Object {
-          "identifiers": Object {
+      "resolvedPredicates": [],
+      "sharedAttributeGroups": [],
+      "sharedAttributes": [
+        {
+          "identifiers": {
             "cred_def_id": "7KuDTpQh3GJ7Gp6kErpWvM:3:CL:712168:latest",
             "schema_id": "7KuDTpQh3GJ7Gp6kErpWvM:2:Passport:1.0.0",
           },
@@ -71,7 +71,7 @@ Map {
         },
       ],
     },
-    "identifiers": Object {
+    "identifiers": {
       "cred_def_id": "7KuDTpQh3GJ7Gp6kErpWvM:3:CL:712168:latest",
       "schema_id": "7KuDTpQh3GJ7Gp6kErpWvM:2:Passport:1.0.0",
     },
@@ -81,9 +81,9 @@ Map {
 
 exports[`Helpers Parse indy proof 1`] = `
 ParsedAnonCredsProof {
-  "resolvedPredicates": Array [
-    Object {
-      "identifiers": Object {
+  "resolvedPredicates": [
+    {
+      "identifiers": {
         "cred_def_id": "7KuDTpQh3GJ7Gp6kErpWvM:3:CL:712167:latest",
         "schema_id": "7KuDTpQh3GJ7Gp6kErpWvM:2:Faber College:1.0.0",
       },
@@ -92,35 +92,35 @@ ParsedAnonCredsProof {
       "predicateValue": 1,
     },
   ],
-  "sharedAttributeGroups": Array [
-    Object {
-      "attributes": Array [
-        Object {
+  "sharedAttributeGroups": [
+    {
+      "attributes": [
+        {
           "name": "first_name",
           "value": "Aries",
         },
-        Object {
+        {
           "name": "second_name",
           "value": "Bifold",
         },
       ],
-      "identifiers": Object {
+      "identifiers": {
         "cred_def_id": "7KuDTpQh3GJ7Gp6kErpWvM:3:CL:712167:latest",
         "schema_id": "7KuDTpQh3GJ7Gp6kErpWvM:2:Faber College:1.0.0",
       },
     },
   ],
-  "sharedAttributes": Array [
-    Object {
-      "identifiers": Object {
+  "sharedAttributes": [
+    {
+      "identifiers": {
         "cred_def_id": "7KuDTpQh3GJ7Gp6kErpWvM:3:CL:712167:latest",
         "schema_id": "7KuDTpQh3GJ7Gp6kErpWvM:2:Faber College:1.0.0",
       },
       "name": "date",
       "value": "1/1/1",
     },
-    Object {
-      "identifiers": Object {
+    {
+      "identifiers": {
         "cred_def_id": "7KuDTpQh3GJ7Gp6kErpWvM:3:CL:712168:latest",
         "schema_id": "7KuDTpQh3GJ7Gp6kErpWvM:2:Passport:1.0.0",
       },
@@ -128,8 +128,8 @@ ParsedAnonCredsProof {
       "value": "123123",
     },
   ],
-  "unresolvedAttributeGroups": Array [],
-  "unresolvedAttributes": Array [],
-  "unresolvedPredicates": Array [],
+  "unresolvedAttributeGroups": [],
+  "unresolvedAttributes": [],
+  "unresolvedPredicates": [],
 }
 `;

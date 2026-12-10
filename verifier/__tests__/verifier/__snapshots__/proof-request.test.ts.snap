@@ -1,66 +1,66 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Helpers Build anoncreds proof request from template containing two requested attributes 1`] = `
-Object {
-  "anoncreds": Object {
+{
+  "anoncreds": {
     "name": "Student full name",
     "nonce": "1677766511505",
-    "requested_attributes": Object {
-      "referent_0": Object {
+    "requested_attributes": {
+      "referent_0": {
         "name": "student_first_name",
         "names": undefined,
         "non_revoked": undefined,
-        "restrictions": Array [
-          Object {
+        "restrictions": [
+          {
             "cred_def_id": "XUxBrVSALWHLeycAUhrNr9:3:CL:26293:student_card",
           },
         ],
       },
-      "referent_1": Object {
+      "referent_1": {
         "name": "student_last_name",
         "names": undefined,
         "non_revoked": undefined,
-        "restrictions": Array [
-          Object {
+        "restrictions": [
+          {
             "cred_def_id": "XUxBrVSALWHLeycAUhrNr9:3:CL:26293:student_card",
           },
         ],
       },
     },
-    "requested_predicates": Object {},
+    "requested_predicates": {},
     "version": "0.0.1",
   },
 }
 `;
 
 exports[`Helpers Build anoncreds proof request from template containing two requested attributes and predicate 1`] = `
-Object {
-  "anoncreds": Object {
+{
+  "anoncreds": {
     "name": "Student full name and expiration date",
     "nonce": "1677766511505",
-    "requested_attributes": Object {
-      "referent_0": Object {
+    "requested_attributes": {
+      "referent_0": {
         "name": undefined,
-        "names": Array [
+        "names": [
           "student_first_name",
           "student_last_name",
         ],
         "non_revoked": undefined,
-        "restrictions": Array [
-          Object {
+        "restrictions": [
+          {
             "cred_def_id": "XUxBrVSALWHLeycAUhrNr9:3:CL:26293:student_card",
           },
         ],
       },
     },
-    "requested_predicates": Object {
-      "referent_1": Object {
+    "requested_predicates": {
+      "referent_1": {
         "name": "expiry_date",
         "non_revoked": undefined,
         "p_type": ">=",
         "p_value": 20240101,
-        "restrictions": Array [
-          Object {
+        "restrictions": [
+          {
             "cred_def_id": "XUxBrVSALWHLeycAUhrNr9:3:CL:26293:student_card",
           },
         ],

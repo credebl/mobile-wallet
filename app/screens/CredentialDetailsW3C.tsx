@@ -29,8 +29,8 @@ import { EventTypes } from '../constants'
 import { useConfiguration } from '../contexts/configuration'
 import { useTheme } from '../contexts/theme'
 import { BifoldError } from '../types/error'
-import { ContactStackParams, CredentialStackParams, Screens } from '../types/navigators'
-import { W3CCredentialAttributeField } from '../types/record'
+import { ContactStackParams, CredentialStackParams, HomeStackParams, Screens } from '../types/navigators'
+import { PrettyVC, W3CCredentialAttributeField } from '../types/record'
 import { ModalUsage } from '../types/remove'
 import { useAppAgent } from '../utils/agent'
 import {
@@ -41,7 +41,17 @@ import {
 } from '../utils/credential'
 import { testIdWithKey } from '../utils/testable'
 
-type CredentialDetailsProps = StackScreenProps<CredentialStackParams | ContactStackParams, Screens.CredentialDetailsW3C>
+type CredentialDetailsProps = StackScreenProps<
+  CredentialStackParams | ContactStackParams | HomeStackParams,
+  Screens.CredentialDetailsW3C
+>
+
+type W3cCredentialWithMetadata = W3cCredentialRecord & {
+  connectionLabel?: string
+  credential: W3cCredentialRecord['credential'] & {
+    prettyVc?: PrettyVC
+  }
+}
 
 const paddingHorizontal = 24
 const paddingVertical = 16
@@ -86,7 +96,7 @@ const CredentialDetailsW3C: React.FC<CredentialDetailsProps> = ({ navigation, ro
   const { OCABundleResolver } = useConfiguration()
   const [isRemoveModalDisplayed, setIsRemoveModalDisplayed] = useState<boolean>(false)
   const [tables, setTables] = useState<W3CCredentialAttributeField[]>([])
-  const [w3cCredential, setW3cCredential] = useState<W3cCredentialRecord>()
+  const [w3cCredential, setW3cCredential] = useState<W3cCredentialWithMetadata>()
   const credentialsList = useCredentialByState(CredentialState.Done)
   const [isDeletingCredential, setIsDeletingCredential] = useState<boolean>(false)
   const [isGeneratingPdf, setIsGeneratingPdf] = useState<boolean>(false)
@@ -158,14 +168,14 @@ const CredentialDetailsW3C: React.FC<CredentialDetailsProps> = ({ navigation, ro
           return credential
         } else if (credential instanceof CredentialExchangeRecord) {
           const credentialRecordId = credential.credentials[0].credentialRecordId
-          const record = await getW3cCredentialRecordById(agent, credentialRecordId)
+          const record = (await getW3cCredentialRecordById(agent, credentialRecordId)) as W3cCredentialWithMetadata
           const connection = connectionRecords.find(connection => connection.id === credential?.connectionId)
           record.connectionLabel = connection?.theirLabel
           return record
         }
       }
 
-      updateCredential().then(cred => setW3cCredential(cred))
+      void updateCredential().then(cred => setW3cCredential(cred))
     }
 
     if (!(w3cCredential instanceof W3cCredentialRecord)) {
@@ -341,7 +351,7 @@ const CredentialDetailsW3C: React.FC<CredentialDetailsProps> = ({ navigation, ro
     )
   }
 
-  const generateQRCodeString = async (text: string) => {
+  const generateQRCodeString = (text: string) => {
     return toQRCodeString(text, {
       width: 95,
       margin: 1,
@@ -355,7 +365,7 @@ const CredentialDetailsW3C: React.FC<CredentialDetailsProps> = ({ navigation, ro
     try {
       setIsGeneratingPdf(true)
 
-      const certificateAttributes = w3cCredential?.credential.credentialSubject.claims
+      const certificateAttributes = (w3cCredential?.credential.credentialSubject as any)?.claims ?? {}
 
       const dataToEncrypt = JSON.stringify({
         email: certificateAttributes['email'] ?? 'email',
@@ -368,6 +378,9 @@ const CredentialDetailsW3C: React.FC<CredentialDetailsProps> = ({ navigation, ro
       const qrCodeSvg = await generateQRCodeString(encryptedToken)
 
       const prettyVc = w3cCredential?.credential.prettyVc
+      if (!prettyVc) {
+        throw new Error('Pretty VC not available')
+      }
       let content = prettyVc.certificate
 
       const contactDetailsPlaceholder = '{{qrcode}}'

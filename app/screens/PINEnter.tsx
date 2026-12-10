@@ -21,7 +21,9 @@ import { StatusBarStyles } from '../utils/luminance'
 import { testIdWithKey } from '../utils/testable'
 
 interface PINEnterProps {
-  setAuthenticated: (status: boolean) => void
+  // Supplied by the parent navigator (initialParams or a render prop), so it is
+  // not part of the route params React Navigation can type.
+  setAuthenticated?: (status: boolean) => void
   usage?: PINEntryUsage
 }
 
@@ -96,7 +98,7 @@ const PINEnter: React.FC<PINEnterProps> = ({ setAuthenticated, usage = PINEntryU
     })
   }
 
-  const attemptLockout = async (penalty: number) => {
+  const attemptLockout = (penalty: number) => {
     // set the attempt lockout time
     dispatch({
       type: DispatchAction.ATTEMPT_UPDATED,
@@ -143,7 +145,7 @@ const PINEnter: React.FC<PINEnterProps> = ({ setAuthenticated, usage = PINEntryU
         payload: [{ loginAttempts: 0 }],
       })
 
-      setAuthenticated(true)
+      setAuthenticated?.(true)
     }
   }
 
@@ -175,7 +177,7 @@ const PINEnter: React.FC<PINEnterProps> = ({ setAuthenticated, usage = PINEntryU
     const penalty = getLockoutPenalty(attempts)
     if (penalty && !store.loginAttempt.servedPenalty) {
       // only apply lockout if user has not served their penalty
-      attemptLockout(penalty)
+      void attemptLockout(penalty)
     }
 
     // display warning if we are one away from a lockout
@@ -217,7 +219,7 @@ const PINEnter: React.FC<PINEnterProps> = ({ setAuthenticated, usage = PINEntryU
         payload: [{ loginAttempts: 0 }],
       })
 
-      setAuthenticated(true)
+      setAuthenticated?.(true)
     } catch (error: unknown) {
       // TODO:(jl) process error
     }
@@ -227,7 +229,7 @@ const PINEnter: React.FC<PINEnterProps> = ({ setAuthenticated, usage = PINEntryU
     switch (usage) {
       case PINEntryUsage.PINCheck:
         setAlertModalVisible(false)
-        setAuthenticated(false)
+        setAuthenticated?.(false)
         break
 
       default:
@@ -254,7 +256,7 @@ const PINEnter: React.FC<PINEnterProps> = ({ setAuthenticated, usage = PINEntryU
         return
       }
 
-      setAuthenticated(true)
+      setAuthenticated?.(true)
     } catch (error) {
       //TODO:(jl)
     }

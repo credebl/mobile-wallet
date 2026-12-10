@@ -21,6 +21,7 @@ export interface PredicateParams extends FieldParams {
   pValue: string | number | null
   pType: string
   parameterizable?: boolean
+  satisfied?: boolean
 }
 
 export class Field {
@@ -64,12 +65,14 @@ export class Predicate extends Field {
   public pValue: string | number | null
   public pType: string
   public parameterizable?: boolean
+  public satisfied?: boolean
 
   public constructor(params: PredicateParams) {
     super(params)
     this.pValue = params.pValue
     this.pType = params.pType
     this.parameterizable = params.parameterizable
+    this.satisfied = params.satisfied
   }
 }
 
@@ -83,4 +86,11 @@ export type W3CCredentialAttributeField = {
   rows: W3CCredentialAttribute[]
   depth: number
   parent?: string
+}
+
+export type PrettyVC = {
+  certificate: string
+  orientation: 'landscape' | 'portrait'
+  height?: number
+  width?: number
 }

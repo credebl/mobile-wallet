@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { ActivityIndicator, FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 
 import { useTheme } from '../../contexts/theme'
-import { Field, W3CCredentialAttributeField } from '../../types/record'
+import { Field, PrettyVC, W3CCredentialAttributeField } from '../../types/record'
 import { testIdWithKey } from '../../utils/testable'
 
 import RecordFooter from './RecordFooter'
@@ -18,8 +18,8 @@ export interface RecordProps {
   hideFieldValues?: boolean
   tables: W3CCredentialAttributeField[]
   w3cCredential?: Pick<W3cCredentialRecord, 'credential'> & {
-    credential: Pick<Pick<W3cCredentialRecord, 'credential'>, 'credential'> & {
-      prettyVc?: string
+    credential: W3cCredentialRecord['credential'] & {
+      prettyVc?: PrettyVC
     }
   }
   renderCertificate?: () => void

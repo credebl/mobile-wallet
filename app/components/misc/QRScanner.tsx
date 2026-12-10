@@ -17,7 +17,7 @@ interface Props {
   enableCameraOnError?: boolean
 }
 
-const CameraViewContainer: React.FC<{ portrait: boolean }> = ({ portrait, children }) => {
+const CameraViewContainer: React.FC<{ portrait: boolean; children?: React.ReactNode }> = ({ portrait, children }) => {
   return (
     <View
       style={{

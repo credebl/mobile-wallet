@@ -76,7 +76,10 @@ export const createStyles = (OnboardingTheme: any) => {
   })
 }
 
-const OnboardingPages = (onTutorialCompleted: GenericFn): Array<Element> => {
+const OnboardingPages = (
+  onTutorialCompleted: GenericFn,
+  onboardingTheme: ITheme['OnboardingTheme'] = theme.OnboardingTheme,
+): Array<React.ReactElement> => {
   const EndPage = (onTutorialCompleted: GenericFn, theme: ITheme['OnboardingTheme']) => {
     const [store] = useStore()
 
@@ -166,8 +169,8 @@ const OnboardingPages = (onTutorialCompleted: GenericFn): Array<Element> => {
   }
   return [
     StartPages(theme),
-    ...guides.map(g => CreatePageWith(g.image, g.title, g.body, theme)),
-    EndPage(onTutorialCompleted, theme),
+    ...guides.map(g => CreatePageWith(g.image, g.title, g.body, onboardingTheme)),
+    EndPage(onTutorialCompleted, onboardingTheme),
   ]
 }
 

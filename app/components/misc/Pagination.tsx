@@ -16,7 +16,7 @@ interface IPaginationStyleSheet {
 }
 
 interface IPaginationProps {
-  pages: Array<Element>
+  pages: Array<React.ReactElement>
   activeIndex: number
   scrollX: Animated.Value
   next: () => void

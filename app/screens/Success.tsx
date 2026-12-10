@@ -10,7 +10,7 @@ interface SuccessProps {
   encryptedFileLocation: string
 }
 
-const Success: React.FC<SuccessProps> = () => {
+const Success: React.FC = () => {
   const { TextTheme } = useTheme()
   const params = useRoute<RouteProp<Record<string, SuccessProps>, string>>().params
   const navigation = useNavigation()

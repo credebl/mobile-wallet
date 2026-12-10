@@ -27,7 +27,7 @@ import { useTheme } from '../contexts/theme'
 import { Locales } from '../localization'
 import { GenericFn } from '../types/fn'
 import { Screens, SettingStackParams, Stacks } from '../types/navigators'
-import { SettingSection } from '../types/settings'
+import { Setting, SettingSection } from '../types/settings'
 import * as PushNotificationHelper from '../utils/PushNotificationHelper'
 import { useAppAgent } from '../utils/agent'
 import { getDefaultHolderDidDocument } from '../utils/helpers'
@@ -109,10 +109,10 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
 
   useEffect(() => {
     if (agent) {
-      getPushNotificationCapable()
-      initializePushNotificationsToggle()
-      getDefaultHolderDidDocument(agent).then(didDoc => {
-        setHolderDid(didDoc?.id)
+      void getPushNotificationCapable()
+      void initializePushNotificationsToggle()
+      void getDefaultHolderDidDocument(agent).then(didDoc => {
+        setHolderDid(didDoc?.id ?? '')
       })
     }
   }, [agent])
@@ -214,7 +214,7 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
           title: t('Backup.backup_google_drive'),
           accessibilityLabel: t('Settings.GoogleDriveBackup'),
           testID: testIdWithKey('BackupGoogleDrive'),
-          onPress: async () => {
+          onPress: () => {
             if (isGoogleAccountSignedIn) {
               navigation.navigate(Screens.ExportWallet, { backupType: 'google_drive' })
             } else {
@@ -233,7 +233,7 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
           },
           value: undefined,
         },
-      ].filter(Boolean),
+      ].filter(Boolean) as Setting[],
     },
 
     {
@@ -414,7 +414,7 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
 
   const SectionRow: React.FC<{
     title: string
-    value?: string
+    value?: string | JSX.Element
     accessibilityLabel?: string
     testID?: string
     onPress?: GenericFn

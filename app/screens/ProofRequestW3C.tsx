@@ -225,8 +225,10 @@ const ProofRequestW3C: React.FC<ProofRequestProps> = ({ navigation, route }) => 
       const bundle = await OCABundleResolver.resolveAllBundles({
         identifiers: { credentialDefinitionId: item.credDefId, schemaId: item.schemaId },
       })
-      const flaggedAttributes: string[] = (bundle as any).bundle.bundle.flaggedAttributes.map((attr: any) => attr.name)
-      const foundPI = labels.some(label => flaggedAttributes.includes(label))
+      const flaggedAttributes = new Set<string>(
+        (bundle as any).bundle.bundle.flaggedAttributes.map((attr: any) => attr.name),
+      )
+      const foundPI = labels.some(label => flaggedAttributes.has(label))
       setContainsPI(foundPI)
       return foundPI
     })
@@ -252,7 +254,7 @@ const ProofRequestW3C: React.FC<ProofRequestProps> = ({ navigation, route }) => 
       const proofCreds = { ...retrievedCredentials?.attributes }
 
       Object.keys(proofCreds).forEach(key => {
-        proofCreds[key] = [proofCreds[key][0].credentialRecord]
+        proofCreds[key] = [proofCreds[key][0].credentialRecord as unknown as SubmissionEntryCredential]
       })
 
       const proofFormats = {
@@ -435,7 +437,7 @@ const ProofRequestW3C: React.FC<ProofRequestProps> = ({ navigation, route }) => 
                         ? CREDENTIAL
                         : item.credName.substring(item.credName.lastIndexOf('/') + 1)
                     }
-                    existsInWallet={item?.inputDescriptorIds}
+                    existsInWallet={!!item?.inputDescriptorIds}
                     satisfiedPredicates={item.credId !== undefined}
                     hasAltCredentials={item.altCredentials && item.altCredentials.length > 1}
                     handleAltCredChange={
@@ -501,7 +503,7 @@ const ProofRequestW3C: React.FC<ProofRequestProps> = ({ navigation, route }) => 
           usage={ModalUsage.ProofRequestDecline}
           visible={declineModalVisible}
           onSubmit={(reason: string | undefined) => {
-            handleDeclineTouched(reason)
+            void handleDeclineTouched(reason)
           }}
           onCancel={toggleDeclineModalVisible}
         />

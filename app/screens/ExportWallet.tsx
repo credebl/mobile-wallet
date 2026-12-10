@@ -1,5 +1,6 @@
 import { addWalletRecord, findWalletRecordsByQuery, useAdeyaAgent, utils } from '@adeya/ssi'
-import { useNavigation, useRoute } from '@react-navigation/core'
+import { RouteProp, useNavigation, useRoute } from '@react-navigation/core'
+import { StackNavigationProp } from '@react-navigation/stack'
 import { generateMnemonic } from 'bip39'
 import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -7,15 +8,15 @@ import { View, Text, TouchableOpacity, ScrollView, StyleSheet, PixelRatio, Dimen
 
 import Button, { ButtonType } from '../components/buttons/Button'
 import { useTheme } from '../contexts/theme'
-import { Screens } from '../types/navigators'
+import { Screens, SettingStackParams } from '../types/navigators'
 
 const ExportWallet: React.FC = () => {
   const { ColorPallet, TextTheme } = useTheme()
-  const navigation = useNavigation()
+  const navigation = useNavigation<StackNavigationProp<SettingStackParams>>()
   const { t } = useTranslation()
   const [phraseData, setPhraseData] = useState<string[]>([])
   const { agent } = useAdeyaAgent()
-  const route = useRoute()
+  const route = useRoute<RouteProp<SettingStackParams, Screens.ExportWallet>>()
   const { backupType }: { backupType?: string } = route.params || {}
 
   const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window')
@@ -125,7 +126,7 @@ const ExportWallet: React.FC = () => {
       }
     }
 
-    createMnemonic()
+    void createMnemonic()
   }, [])
 
   return (

@@ -3,16 +3,20 @@ import type { StackScreenProps } from '@react-navigation/stack'
 import {
   acceptProofRequest,
   AnonCredsCredentialsForProofRequest,
+  AnonCredsProofFormat,
   AnonCredsRequestedAttributeMatch,
   AnonCredsRequestedPredicateMatch,
   CredentialExchangeRecord,
   declineProofRequest,
   deleteConnectionRecordById,
   getProofFormatData,
+  LegacyIndyProofFormat,
   sendProofProblemReport,
   useConnectionById,
   useProofById,
 } from '@adeya/ssi'
+// eslint-disable-next-line import/no-extraneous-dependencies
+import { GetProofFormatDataReturn } from '@credo-ts/core'
 import moment from 'moment'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -276,8 +280,10 @@ const ProofRequest: React.FC<ProofRequestProps> = ({ navigation, route }) => {
       const bundle = await OCABundleResolver.resolveAllBundles({
         identifiers: { credentialDefinitionId: item.credDefId, schemaId: item.schemaId },
       })
-      const flaggedAttributes: string[] = (bundle as any).bundle.bundle.flaggedAttributes.map((attr: any) => attr.name)
-      const foundPI = labels.some(label => flaggedAttributes.includes(label))
+      const flaggedAttributes = new Set<string>(
+        (bundle as any).bundle.bundle.flaggedAttributes.map((attr: any) => attr.name),
+      )
+      const foundPI = labels.some(label => flaggedAttributes.has(label))
       setContainsPI(foundPI)
       return foundPI
     })
@@ -353,7 +359,9 @@ const ProofRequest: React.FC<ProofRequestProps> = ({ navigation, route }) => {
         throw new Error(t('ProofRequest.RequestedCredentialsCouldNotBeFound'))
       }
 
-      const format = await getProofFormatData(agent, proof.id)
+      const format = (await getProofFormatData(agent, proof.id)) as GetProofFormatDataReturn<
+        [LegacyIndyProofFormat, AnonCredsProofFormat]
+      >
 
       const formatToUse = format.request?.anoncreds ? 'anoncreds' : 'indy'
 

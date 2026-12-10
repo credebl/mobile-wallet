@@ -149,9 +149,9 @@ const NotificationListItem: React.FC<NotificationListItemProps> = ({ notificatio
     toggleDeclineModalVisible()
   }
 
-  const dismissProofRequest = async () => {
+  const dismissProofRequest = () => {
     if (agent && notificationType === NotificationType.ProofRequest) {
-      markProofAsViewed(agent, notification as ProofExchangeRecord)
+      void markProofAsViewed(agent, notification as ProofExchangeRecord)
     }
   }
 
@@ -168,7 +168,7 @@ const NotificationListItem: React.FC<NotificationListItemProps> = ({ notificatio
     toggleDeclineModalVisible()
   }
 
-  const declineCustomNotification = async () => {
+  const declineCustomNotification = () => {
     customNotification.onCloseAction(dispatch as any)
     toggleDeclineModalVisible()
   }
@@ -234,7 +234,8 @@ const NotificationListItem: React.FC<NotificationListItemProps> = ({ notificatio
               resolve({
                 type: InfoBoxType.Info,
                 title: t('ProofRequest.NewProofRequest'),
-                body: message?.requestAttachments[0]?.data?.json?.presentation_definition?.name ?? 'Proof Request',
+                body:
+                  (message?.requestAttachments[0]?.data?.json as any)?.presentation_definition?.name ?? 'Proof Request',
                 buttonTitle: undefined,
               })
             } else {
@@ -294,7 +295,7 @@ const NotificationListItem: React.FC<NotificationListItemProps> = ({ notificatio
           onPress = () => {
             // Added this check to navigate to different screen if proof request is of presentation exchange format
             if (
-              notificationDetails?.formats?.length > 0 &&
+              (notificationDetails?.formats?.length ?? 0) > 0 &&
               notificationDetails?.formats[0].format.includes('dif/presentation-exchange')
             ) {
               navigation.getParent()?.navigate(Stacks.NotificationStack, {
@@ -344,7 +345,7 @@ const NotificationListItem: React.FC<NotificationListItemProps> = ({ notificatio
       const details = await detailsForNotificationType(notificationType)
       setDetails(details)
     }
-    detailsPromise()
+    void detailsPromise()
   }, [notificationType])
 
   useEffect(() => {

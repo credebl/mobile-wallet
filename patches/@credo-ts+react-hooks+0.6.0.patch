@@ -1,20 +1,23 @@
 diff --git a/node_modules/@credo-ts/react-hooks/build/AgentProvider.d.ts b/node_modules/@credo-ts/react-hooks/build/AgentProvider.d.ts
-index 1c1c0c8..4a0c3cb 100644
 --- a/node_modules/@credo-ts/react-hooks/build/AgentProvider.d.ts
 +++ b/node_modules/@credo-ts/react-hooks/build/AgentProvider.d.ts
-@@ -4,6 +4,7 @@ import * as React from 'react';
+@@ -4,10 +4,8 @@
  interface AgentContextInterface<AppAgent extends Agent = Agent> {
      loading: boolean;
      agent: AppAgent;
 +    setAgent: (agent: Agent) => void
  }
  export declare const useAgent: <AppAgent extends Agent<any>>() => AgentContextInterface<AppAgent>;
- interface Props {
+-interface Props {
+-    agent: Agent;
+-}
+-declare const AgentProvider: React.FC<PropsWithChildren<Props>>;
++declare const AgentProvider: React.FC<PropsWithChildren>;
+ export default AgentProvider;
 diff --git a/node_modules/@credo-ts/react-hooks/build/AgentProvider.js b/node_modules/@credo-ts/react-hooks/build/AgentProvider.js
-index 2f4560a..b6d2284 100644
 --- a/node_modules/@credo-ts/react-hooks/build/AgentProvider.js
 +++ b/node_modules/@credo-ts/react-hooks/build/AgentProvider.js
-@@ -47,19 +47,24 @@ const useAgent = () => {
+@@ -47,19 +47,24 @@
      return agentContext;
  };
  exports.useAgent = useAgent;

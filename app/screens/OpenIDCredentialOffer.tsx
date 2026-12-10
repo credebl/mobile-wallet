@@ -123,7 +123,7 @@ const OpenIdCredentialOffer: React.FC<OpenIdCredentialOfferProps> = ({ navigatio
         setLoading(false)
       }
     }
-    requestCredential(route?.params)
+    void requestCredential(route?.params)
   }, [])
 
   useEffect(() => {
@@ -157,7 +157,7 @@ const OpenIdCredentialOffer: React.FC<OpenIdCredentialOfferProps> = ({ navigatio
       DeviceEventEmitter.emit(EventTypes.ERROR_ADDED, error)
     }
   }
-  const handleDeclineTouched = async () => {
+  const handleDeclineTouched = () => {
     try {
       toggleDeclineModalVisible()
       navigation.getParent()?.navigate(TabStacks.HomeStack, { screen: Screens.Home })
@@ -167,10 +167,9 @@ const OpenIdCredentialOffer: React.FC<OpenIdCredentialOfferProps> = ({ navigatio
     }
   }
   const openIdHeader = () => {
+    const w3cRecord = credentialRecord as W3cCredentialRecord
     const credential = JsonTransformer.toJSON(
-      (credentialRecord as W3cCredentialRecord).credential.claimFormat === ClaimFormat.JwtVc
-        ? credentialRecord?.credential.credential
-        : credentialRecord?.credential,
+      w3cRecord.credential.claimFormat === ClaimFormat.JwtVc ? w3cRecord.credential.credential : w3cRecord.credential,
     ) as W3cCredentialJson
     const openId4Vc = getOpenId4VcCredentialMetadata(credentialRecord as W3cCredentialRecord)
     const showCredential = getW3cCredentialDisplay(credential, openId4Vc)

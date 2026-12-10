@@ -34,7 +34,9 @@ import { StatusBarStyles } from '../utils/luminance'
 import { testIdWithKey } from '../utils/testable'
 
 interface PINCreateProps {
-  setAuthenticated: (status: boolean) => void
+  // Supplied by the parent navigator (initialParam or a render prop), so it is
+  // not part of the route params React Navigation can type.
+  setAuthenticated?: (status: boolean) => void
 }
 
 interface ModalState {
@@ -86,7 +88,7 @@ const PINCreate: React.FC<PINCreateProps> = ({ setAuthenticated }) => {
       setContinueEnabled(false)
       await setWalletPIN(PIN)
       // This will trigger initAgent
-      setAuthenticated(true)
+      setAuthenticated?.(true)
 
       dispatch({
         type: DispatchAction.DID_CREATE_PIN,

@@ -1,12 +1,13 @@
 import { useNavigation } from '@react-navigation/core'
+import { StackNavigationProp } from '@react-navigation/stack'
 import React from 'react'
-import { View, StyleSheet, TouchableOpacity, Image } from 'react-native'
+import { GestureResponderEvent, View, StyleSheet, TouchableOpacity, Image } from 'react-native'
 
 import { useNetwork } from '../../contexts/network'
-import { Screens, Stacks } from '../../types/navigators'
+import { RootStackParams, Screens, Stacks } from '../../types/navigators'
 
 const ScanButton: React.FC = () => {
-  const navigation = useNavigation()
+  const navigation = useNavigation<StackNavigationProp<RootStackParams>>()
   const { assertConnectedNetwork } = useNetwork()
   const styles = StyleSheet.create({
     container: {
@@ -21,7 +22,7 @@ const ScanButton: React.FC = () => {
       height: 81,
     },
   })
-  const navigateToconnect = e => {
+  const navigateToconnect = (e: GestureResponderEvent) => {
     e.preventDefault()
     if (!assertConnectedNetwork()) {
       return

@@ -1,3 +1,4 @@
+import { Attribute, Predicate } from '@hyperledger/aries-oca/build/legacy'
 import { StackScreenProps } from '@react-navigation/stack'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
@@ -73,7 +74,7 @@ const OpenID4VCProofChangeCredential: React.FC<ProofChangeProps> = ({ route, nav
             credential={item?.credExchangeRecord}
             credDefId={item?.credDefId}
             schemaId={item?.schemaId}
-            displayItems={displayItems}
+            displayItems={displayItems as (Attribute | Predicate)[]}
             credName={item?.credentialName}
             existsInWallet={true}
             satisfiedPredicates={true}
@@ -93,7 +94,7 @@ const OpenID4VCProofChangeCredential: React.FC<ProofChangeProps> = ({ route, nav
         data={selectedCred}
         ListHeaderComponent={listHeader}
         renderItem={renderCredential}
-        keyExtractor={item => item?.id ?? ''}
+        keyExtractor={item => String(item?.id ?? '')}
       />
     </SafeAreaView>
   )

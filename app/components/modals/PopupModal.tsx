@@ -10,7 +10,7 @@ interface PopupModalProps {
   title: string
   description?: string
   message?: string
-  bodyContent?: Element
+  bodyContent?: React.ReactNode
   onCallToActionPressed?: GenericFn
   onCallToActionProceed?: GenericFn
   onCallToActionLabel: string

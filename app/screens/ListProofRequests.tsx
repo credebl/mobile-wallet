@@ -72,7 +72,7 @@ const ProofRequestsCard: React.FC<ProofRequestsCardProps> = ({ navigation, templ
         description: template.description,
         language: i18n.language,
       }
-      setMeta(metaOverlay)
+      setMeta(metaOverlay as MetaOverlay)
     })
   }, [template])
 
