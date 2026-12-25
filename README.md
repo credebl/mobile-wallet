@@ -26,6 +26,18 @@ PUBLIC_ORG=https://example.com
 
 ---
 
+## Firebase Configuration
+
+Push notifications use Firebase. The Firebase config files are not part of the repository, so create them before building the app:
+
+1. In the [Firebase console](https://console.firebase.google.com/), add an Android app and an iOS app with your package name and bundle ID (`id.credebl` by default).
+2. Download `google-services.json` to `android/app/google-services.json`.
+3. Download `GoogleService-Info.plist` to `ios/GoogleService-Info.plist`.
+
+`android/app/google-services.example.json` and `ios/GoogleService-Info.example.plist` show the expected structure. Restrict the API keys to your app and to the APIs it needs in the Google Cloud console.
+
+---
+
 ## Getting Started
 
 - Clone the repository

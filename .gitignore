@@ -67,6 +67,7 @@ yarn-error.log
 /coverage
 .env
 google-services.json
+GoogleService-Info.plist
 
 # VS Code
 .vscode/
